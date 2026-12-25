@@ -11,6 +11,7 @@ reused by any AgrHub project (CamOS, RealGIS, CloudyTV, VidGen, new apps).
 | `ui-kit/build.sh` | rebuilds `dist/` (see below) |
 | `docs/design/flybot/` | the design system reference: brand book, `tokens.json`, every component's guidelines and live preview |
 | `docs/UI.md` | how to use the kit: page set per app type, components, do/don't, accessibility (WCAG 2.1 AA), phone/iPad widths, migration recipe |
+| `flybot-tokens/` | the FlyBot design tokens as a package: `tokens/flybot.tokens.json` (source), generated `dist/*.css` (`--fb-*` custom properties, optional `--sos-*` aliases, fonts), self-hosted Outfit + Inter woff2. Build and verify with `cd flybot-tokens && npm run build && npm run check && npm test` (Node 18+, no dependencies). Its check compares the tokens with `docs/design/flybot/tokens.json`; the kit's `ui-kit/dist/agrhub-ui.css` is not generated from it (no `--fb-*` there), but the FlyBot colours it sets agree with it |
 | `tools/sync-ui`, `tools/lint-ui`, `tools/lib/uicheck.py` | vendor `dist/` into an app's `web/vendor/agrhub-ui/` and check it; lint (no colour literals, tokens only) |
 
 ## Use it in a page
@@ -40,4 +41,4 @@ nothing. Node 22 and git.
 
 MIT (`LICENSE`), for the kit, the item layer, the tools and the design reference. Bundled third-party packages keep
 their own licences (all MIT / ISC / Apache-2.0 / BSD), listed in `ui-kit/dist/LICENSES.md`. Fonts: the design names
-Outfit/Inter (SIL OFL); the kit does not ship them and uses the system UI font.
+Outfit/Inter (SIL OFL); the kit does not ship them and uses the system UI font. `flybot-tokens/fonts/` does ship Outfit and Inter (variable woff2) under their SIL OFL licences, see `flybot-tokens/THIRD_PARTY_NOTICES.md`.

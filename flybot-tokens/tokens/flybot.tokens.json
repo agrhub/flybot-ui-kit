@@ -1,0 +1,665 @@
+{
+  "$description": "FlyBot design tokens. Source of truth for @agrhub/flybot-tokens. Values extracted from the FlyBot design-system artifact (tokens.json v1). Colour tokens: $value is the light theme, $extensions.flybot.dark the dark theme (omitted when equal). Dark is the default theme in every product.",
+  "color": {
+    "$type": "color",
+    "brand": {
+      "$value": "#3ecf8e",
+      "$description": "Brand mint (--primary-green). Logo-adjacent accent, active-camera ring, scrollbar hover, decorative fills. Too pale for text on light surfaces (2:1)."
+    },
+    "brand-deep": {
+      "$value": "#006c45",
+      "$description": "Deep brand green (--primary-dark-green). Pressed/dark brand surfaces and dark-mode primary-light-5."
+    },
+    "page-bg": {
+      "$value": "#fcfcfc",
+      "$description": "Page background (--bg-main / --el-bg-color-page).",
+      "$extensions": {
+        "flybot": {
+          "dark": "#121414"
+        }
+      }
+    },
+    "surface": {
+      "$value": "#f5f6f5",
+      "$description": "Sunken or secondary surface, table header, input fills (--el-bg-color).",
+      "$extensions": {
+        "flybot": {
+          "dark": "#1a1c1b"
+        }
+      }
+    },
+    "surface-raised": {
+      "$value": "#ffffff",
+      "$description": "Cards, dialogs, drawers and popovers (--el-card-bg-color, --el-bg-color-overlay).",
+      "$extensions": {
+        "flybot": {
+          "dark": "#1e2020"
+        }
+      }
+    },
+    "fill-light": {
+      "$value": "#f5f6f5",
+      "$description": "Hover rows, segmented tracks, light fills (--el-fill-color-light).",
+      "$extensions": {
+        "flybot": {
+          "dark": "#222423"
+        }
+      }
+    },
+    "text-primary": {
+      "$value": "#171717",
+      "$description": "Headings, values and main text.",
+      "$extensions": {
+        "flybot": {
+          "dark": "#f0f2f1"
+        }
+      }
+    },
+    "text-regular": {
+      "$value": "#5a5f5c",
+      "$description": "Body text in dense UI, form labels.",
+      "$extensions": {
+        "flybot": {
+          "dark": "#b4b9b6"
+        }
+      }
+    },
+    "text-secondary": {
+      "$value": "#626764",
+      "$description": "Captions, meta, units, placeholders. 4.5:1 on page-bg in both themes.",
+      "$extensions": {
+        "flybot": {
+          "dark": "#868c88"
+        }
+      }
+    },
+    "text-muted": {
+      "$value": "#707572",
+      "$description": "Quietest text: timestamps, helper hints.",
+      "$extensions": {
+        "flybot": {
+          "dark": "#868c88"
+        }
+      }
+    },
+    "border": {
+      "$value": "#e6e8e7",
+      "$description": "Default 1px border for cards, inputs, dividers.",
+      "$extensions": {
+        "flybot": {
+          "dark": "#282a29"
+        }
+      }
+    },
+    "border-light": {
+      "$value": "#f0f2f1",
+      "$description": "Inner dividers inside cards and tables.",
+      "$extensions": {
+        "flybot": {
+          "dark": "#222423"
+        }
+      }
+    },
+    "border-lighter": {
+      "$value": "#f5f6f5",
+      "$description": "Faintest separators.",
+      "$extensions": {
+        "flybot": {
+          "dark": "#1a1c1b"
+        }
+      }
+    },
+    "primary": {
+      "$value": "#007a4d",
+      "$description": "Primary actions, links, selected states, focus ring (--el-color-primary). Light theme uses the deeper shade so text reaches 4.5:1.",
+      "$extensions": {
+        "flybot": {
+          "dark": "#3ecf8e"
+        }
+      }
+    },
+    "primary-dark-2": {
+      "$value": "#00623e",
+      "$description": "Primary pressed state.",
+      "$extensions": {
+        "flybot": {
+          "dark": "#006c45"
+        }
+      }
+    },
+    "primary-light-3": {
+      "$value": "#4da282",
+      "$description": "Primary hover on filled elements.",
+      "$extensions": {
+        "flybot": {
+          "dark": "#71fcb6"
+        }
+      }
+    },
+    "primary-light-5": {
+      "$value": "#80bda6",
+      "$description": "Primary disabled and soft borders.",
+      "$extensions": {
+        "flybot": {
+          "dark": "#006c45"
+        }
+      }
+    },
+    "primary-light-7": {
+      "$value": "#b3d7ca",
+      "$description": "Primary soft borders, tints.",
+      "$extensions": {
+        "flybot": {
+          "dark": "#004d31"
+        }
+      }
+    },
+    "primary-light-8": {
+      "$value": "#cce4db",
+      "$description": "Primary tinted hover backgrounds.",
+      "$extensions": {
+        "flybot": {
+          "dark": "#003823"
+        }
+      }
+    },
+    "primary-light-9": {
+      "$value": "#e6f2ed",
+      "$description": "Primary tag and plain-button background.",
+      "$extensions": {
+        "flybot": {
+          "dark": "#002718"
+        }
+      }
+    },
+    "on-primary": {
+      "$value": "#ffffff",
+      "$description": "Text and icons on a filled primary surface (white on mint is 2:1, so dark mode uses deep green ink).",
+      "$extensions": {
+        "flybot": {
+          "dark": "#06281a"
+        }
+      }
+    },
+    "primary-teal": {
+      "$value": "#157572",
+      "$description": "Alternate brand colour (Teal variant, see ThemeVariants). Replaces primary in an opt-in Teal theme. Use on-primary for text on a filled Teal surface: 5.5:1 light, 4.7:1 dark. Close to success and chart-7, so never use it alone to show selection.",
+      "$extensions": {
+        "flybot": {
+          "dark": "#1c9c98"
+        }
+      }
+    },
+    "primary-indigo": {
+      "$value": "#4d57e0",
+      "$description": "Alternate brand colour (Indigo variant, see ThemeVariants). Replaces primary in an opt-in Indigo theme. Use on-primary for text on a filled Indigo surface: 5.6:1 light, 4.8:1 dark. Near chart-4 and chart-5, so tell series and brand apart by label, not hue.",
+      "$extensions": {
+        "flybot": {
+          "dark": "#7d84e8"
+        }
+      }
+    },
+    "primary-ocean": {
+      "$value": "#206bb6",
+      "$description": "Alternate brand colour (Ocean variant, see ThemeVariants). Replaces primary in an opt-in Ocean theme. Blue; calm, data-heavy pages. Near chart-4 (blue), so tell series and brand apart by label, not hue. Text on a filled surface uses on-primary: 5.47:1 light, 4.79:1 dark.",
+      "$extensions": {
+        "flybot": {
+          "dark": "#4591de"
+        }
+      }
+    },
+    "primary-violet": {
+      "$value": "#7d45de",
+      "$description": "Alternate brand colour (Violet variant, see ThemeVariants). Replaces primary in an opt-in Violet theme. Purple; creative or premium. Near chart-5 (violet), so tell series and brand apart by label, not hue. Text on a filled surface uses on-primary: 5.56:1 light, 4.83:1 dark.",
+      "$extensions": {
+        "flybot": {
+          "dark": "#a179e7"
+        }
+      }
+    },
+    "primary-amber": {
+      "$value": "#8f6019",
+      "$description": "Alternate brand colour (Amber variant, see ThemeVariants). Replaces primary in an opt-in Amber theme. Warm; high attention. Close to warning, so status pills keep their text and icon and a primary action must never be the only difference from a warning. Text on a filled surface uses on-primary: 5.45:1 light, 4.77:1 dark.",
+      "$extensions": {
+        "flybot": {
+          "dark": "#bf8022"
+        }
+      }
+    },
+    "primary-rose": {
+      "$value": "#c32258",
+      "$description": "Alternate brand colour (Rose variant, see ThemeVariants). Replaces primary in an opt-in Rose theme. Pink-red; expressive. Close to danger, so status pills keep their text and icon and a primary action must never be the only difference from an error. Text on a filled surface uses on-primary: 5.69:1 light, 4.73:1 dark.",
+      "$extensions": {
+        "flybot": {
+          "dark": "#e35f8b"
+        }
+      }
+    },
+    "primary-slate": {
+      "$value": "#606b7b",
+      "$description": "Alternate brand colour (Slate variant, see ThemeVariants). Replaces primary in an opt-in Slate theme. Neutral; near-monochrome. The safest choice where status colours carry a lot of meaning. Text on a filled surface uses on-primary: 5.4:1 light, 4.83:1 dark.",
+      "$extensions": {
+        "flybot": {
+          "dark": "#848f9f"
+        }
+      }
+    },
+    "success": {
+      "$value": "#007a4d",
+      "$description": "Online, healthy, under threshold. Used by el-tag, alert, progress type=success.",
+      "$extensions": {
+        "flybot": {
+          "dark": "#3ecf8e"
+        }
+      }
+    },
+    "warning": {
+      "$value": "#9a6200",
+      "$description": "Approaching threshold, attention needed.",
+      "$extensions": {
+        "flybot": {
+          "dark": "#e6a23c"
+        }
+      }
+    },
+    "danger": {
+      "$value": "#c62828",
+      "$description": "Over threshold, destructive actions, errors.",
+      "$extensions": {
+        "flybot": {
+          "dark": "#ffb4ab"
+        }
+      }
+    },
+    "info": {
+      "$value": "#6b6e73",
+      "$description": "Neutral status, offline, archived.",
+      "$extensions": {
+        "flybot": {
+          "dark": "#c8c6c5"
+        }
+      }
+    },
+    "chart-1": {
+      "$value": "#3ecf8e",
+      "$description": "Series 1, the brand mint. First or only series, catches (farm charts). Same in both themes; chart series never use UI status colors for identity."
+    },
+    "chart-2": {
+      "$value": "#e6a23c",
+      "$description": "Series 2, amber. Same in both themes; chart series never use UI status colors for identity."
+    },
+    "chart-3": {
+      "$value": "#f56c6c",
+      "$description": "Series 3, soft red. Same in both themes; chart series never use UI status colors for identity."
+    },
+    "chart-4": {
+      "$value": "#409eff",
+      "$description": "Series 4, blue (Element Plus default). Same in both themes; chart series never use UI status colors for identity."
+    },
+    "chart-5": {
+      "$value": "#8b5cf6",
+      "$description": "Series 5, violet. Same in both themes; chart series never use UI status colors for identity."
+    },
+    "chart-6": {
+      "$value": "#ec4899",
+      "$description": "Series 6, pink. Same in both themes; chart series never use UI status colors for identity."
+    },
+    "chart-7": {
+      "$value": "#14b8a6",
+      "$description": "Series 7, teal. Same in both themes; chart series never use UI status colors for identity."
+    },
+    "chart-8": {
+      "$value": "#64748b",
+      "$description": "Series 8, slate. Last, for 'other'. Same in both themes; chart series never use UI status colors for identity."
+    },
+    "risk-low": {
+      "$value": "#10b981",
+      "$description": "Map marker and risk level: low. Same in both themes; chart series never use UI status colors for identity."
+    },
+    "risk-moderate": {
+      "$value": "#f59e0b",
+      "$description": "Map marker and risk level: moderate. Same in both themes; chart series never use UI status colors for identity."
+    },
+    "risk-high": {
+      "$value": "#ef4444",
+      "$description": "Map marker and risk level: high. Same in both themes; chart series never use UI status colors for identity."
+    }
+  },
+  "space": {
+    "$type": "dimension",
+    "1": {
+      "$value": "4px",
+      "$description": "Icon to label."
+    },
+    "2": {
+      "$value": "8px",
+      "$description": "Gap between button group items, stat footer top margin."
+    },
+    "3": {
+      "$value": "12px",
+      "$description": "Phone card padding, form row gap."
+    },
+    "4": {
+      "$value": "16px",
+      "$description": "Grid gap between cards (gap-4)."
+    },
+    "5": {
+      "$value": "20px",
+      "$description": "Stat card horizontal padding."
+    },
+    "6": {
+      "$value": "24px",
+      "$description": "Page header bottom margin (mb-6)."
+    },
+    "8": {
+      "$value": "32px",
+      "$description": "Between page sections."
+    }
+  },
+  "radius": {
+    "$type": "dimension",
+    "sm": {
+      "$value": "4px",
+      "$description": "Tags, small chips (rounded-sm)."
+    },
+    "md": {
+      "$value": "6px",
+      "$description": "Compact controls (rounded-md)."
+    },
+    "lg": {
+      "$value": "8px",
+      "$description": "Small panels (rounded-lg)."
+    },
+    "xl": {
+      "$value": "12px",
+      "$description": "Element Plus base radius (--el-border-radius-base): buttons, inputs, popovers."
+    },
+    "2xl": {
+      "$value": "16px",
+      "$description": "Cards (--el-card-border-radius) and sheet tops."
+    },
+    "full": {
+      "$value": "9999px",
+      "$description": "Pills, avatars, round tags and icon buttons."
+    }
+  },
+  "shadow": {
+    "$type": "shadow",
+    "soft": {
+      "$value": "0 4px 20px -2px rgba(0,0,0,0.08)",
+      "$description": "Floating elements only (.shadow-soft). Cards are flat: border, no shadow.",
+      "$extensions": {
+        "flybot": {
+          "dark": "0 4px 24px -2px rgba(0,0,0,0.4)"
+        }
+      }
+    },
+    "active-ring": {
+      "$value": "0 0 16px rgba(62,207,142,0.25)",
+      "$description": "Glow on the active camera card (.camera-active-ring) together with a brand border."
+    }
+  },
+  "font": {
+    "$type": "fontFamily",
+    "sans": {
+      "$value": "\"Outfit\", \"Inter\", system-ui, -apple-system, sans-serif",
+      "$description": "Default: Outfit, Inter as fallback (Outfit has no Vietnamese subset). CSS: --fb-font."
+    },
+    "ui": {
+      "$value": "\"Inter\", system-ui, -apple-system, sans-serif",
+      "$description": "Inter only. CSS: --fb-font-ui."
+    },
+    "mono": {
+      "$value": "ui-monospace, \"SFMono-Regular\", Menlo, Consolas, monospace",
+      "$description": "System monospace. CSS: --fb-mono."
+    }
+  },
+  "typography": {
+    "$type": "typography",
+    "stat-value": {
+      "$value": {
+        "fontFamily": "{font.sans}",
+        "fontSize": "26px",
+        "lineHeight": "1.2",
+        "fontWeight": 600
+      },
+      "$description": "Key number on a StatCard (22px on phones)."
+    },
+    "page-title": {
+      "$value": {
+        "fontFamily": "{font.sans}",
+        "fontSize": "22px",
+        "lineHeight": "1.3",
+        "fontWeight": 600
+      },
+      "$description": "PageHeader h1, one per page."
+    },
+    "section-title": {
+      "$value": {
+        "fontFamily": "{font.sans}",
+        "fontSize": "16px",
+        "lineHeight": "24px",
+        "fontWeight": 600
+      },
+      "$description": "Card headers and section titles (15 to 16px)."
+    },
+    "body": {
+      "$value": {
+        "fontFamily": "{font.sans}",
+        "fontSize": "14px",
+        "lineHeight": "22px",
+        "fontWeight": 400
+      },
+      "$description": "Default UI text."
+    },
+    "caption": {
+      "$value": {
+        "fontFamily": "{font.sans}",
+        "fontSize": "13px",
+        "lineHeight": "20px",
+        "fontWeight": 400
+      },
+      "$description": "Subtitles, labels, units in text-secondary."
+    },
+    "meta": {
+      "$value": {
+        "fontFamily": "{font.sans}",
+        "fontSize": "12px",
+        "lineHeight": "18px",
+        "fontWeight": 400
+      },
+      "$description": "Footers, timestamps. Smallest size used; never go below 12px."
+    }
+  },
+  "motion": {
+    "$type": "duration",
+    "theme": {
+      "$value": "0.2s",
+      "$description": "Theme colour transitions (artifact README: minimal motion)."
+    },
+    "pulse": {
+      "$value": "2s",
+      "$description": "Pulse on live dots. Respect prefers-reduced-motion."
+    }
+  },
+  "$extensions": {
+    "flybot": {
+      "themes": {
+        "light": ":root",
+        "dark": "html.dark",
+        "default": "dark"
+      },
+      "contrast": {
+        "minimum": 4.5,
+        "pairs": [
+          [
+            "text-primary",
+            "page-bg",
+            4.5
+          ],
+          [
+            "text-primary",
+            "surface-raised",
+            4.5
+          ],
+          [
+            "text-regular",
+            "page-bg",
+            4.5
+          ],
+          [
+            "text-regular",
+            "surface-raised",
+            4.5
+          ],
+          [
+            "text-secondary",
+            "page-bg",
+            4.5
+          ],
+          [
+            "text-secondary",
+            "surface-raised",
+            4.5
+          ],
+          [
+            "text-muted",
+            "page-bg",
+            4.5
+          ],
+          [
+            "text-muted",
+            "surface-raised",
+            4.5
+          ],
+          [
+            "primary",
+            "page-bg",
+            4.5
+          ],
+          [
+            "primary",
+            "surface-raised",
+            4.5
+          ],
+          [
+            "on-primary",
+            "primary",
+            4.5
+          ],
+          [
+            "success",
+            "page-bg",
+            4.5
+          ],
+          [
+            "warning",
+            "page-bg",
+            4.5
+          ],
+          [
+            "danger",
+            "page-bg",
+            4.5
+          ],
+          [
+            "info",
+            "page-bg",
+            4.5
+          ],
+          [
+            "success",
+            "surface-raised",
+            4.5
+          ],
+          [
+            "warning",
+            "surface-raised",
+            4.5
+          ],
+          [
+            "danger",
+            "surface-raised",
+            4.5
+          ],
+          [
+            "info",
+            "surface-raised",
+            4.5
+          ]
+        ]
+      },
+      "sosAliases": {
+        "--sos-font": "var(--fb-font)",
+        "--sos-mono": "var(--fb-mono)",
+        "--sos-blue": "var(--fb-primary)",
+        "--sos-accent": "var(--fb-primary)",
+        "--sos-accent-hover": {
+          "light": "var(--fb-primary-dark-2)",
+          "dark": "var(--fb-primary-light-3)"
+        },
+        "--sos-accent-active": {
+          "light": "var(--fb-primary-dark-2)",
+          "dark": "var(--fb-primary-light-3)"
+        },
+        "--sos-link": "var(--fb-primary)",
+        "--sos-blue-dark": "var(--fb-primary)",
+        "--sos-blue-bg": "var(--fb-primary-light-9)",
+        "--sos-blue-border": "var(--fb-primary)",
+        "--sos-on-blue": "var(--fb-on-primary)",
+        "--sos-text": "var(--fb-text-primary)",
+        "--sos-text-2": "var(--fb-text-regular)",
+        "--sos-text-3": "var(--fb-text-secondary)",
+        "--sos-border": "var(--fb-border)",
+        "--sos-border-light": "var(--fb-border-light)",
+        "--sos-hover": "var(--fb-fill-light)",
+        "--sos-pressed": "var(--fb-border)",
+        "--sos-bg": "var(--fb-page-bg)",
+        "--sos-surface": "var(--fb-surface-raised)",
+        "--sos-surface-2": "var(--fb-surface)",
+        "--sos-green": "var(--fb-success)",
+        "--sos-red": "var(--fb-danger)",
+        "--sos-amber": "var(--fb-warning)",
+        "--sos-yellow": "var(--fb-warning)",
+        "--sos-info": "var(--fb-info)",
+        "--sos-purple": "var(--fb-chart-5)",
+        "--sos-teal": "var(--fb-chart-7)",
+        "--sos-idle": "var(--fb-text-muted)",
+        "--sos-green-bg": "color-mix(in srgb, var(--fb-success) 14%, transparent)",
+        "--sos-red-bg": "color-mix(in srgb, var(--fb-danger) 14%, transparent)",
+        "--sos-amber-bg": "color-mix(in srgb, var(--fb-warning) 16%, transparent)",
+        "--sos-code-bg": "var(--fb-fill-light)",
+        "--sos-warn-bg": "var(--fb-fill-light)",
+        "--sos-video-bg": "#000",
+        "--sos-on-video": "#ffffff",
+        "--sos-video-scrim": "rgba(0, 0, 0, .6)",
+        "--sos-scrim": {
+          "light": "rgba(0, 0, 0, .4)",
+          "dark": "rgba(0, 0, 0, .6)"
+        },
+        "--sos-glass": "var(--fb-surface-raised)",
+        "--sos-glass-strong": "var(--fb-surface-raised)",
+        "--sos-glass-border": "var(--fb-border)",
+        "--sos-blur": "none",
+        "--sos-wallpaper": "none",
+        "--sos-shadow": "none",
+        "--sos-shadow-float": "var(--fb-shadow-soft)",
+        "--sos-shadow-pop": "var(--fb-shadow-soft)",
+        "--sos-shadow-control": "none",
+        "--sos-radius-window": "var(--fb-radius-2xl)",
+        "--sos-radius-card": "var(--fb-radius-2xl)",
+        "--sos-radius-control": "var(--fb-radius-xl)",
+        "--sos-radius-small": "var(--fb-radius-md)",
+        "--sos-radius": "var(--fb-radius-2xl)",
+        "--sos-chart-1": "var(--fb-chart-1)",
+        "--sos-chart-2": "var(--fb-chart-2)",
+        "--sos-chart-3": "var(--fb-chart-3)",
+        "--sos-chart-4": "var(--fb-chart-4)",
+        "--sos-chart-5": "var(--fb-chart-5)",
+        "--sos-chart-6": "var(--fb-chart-6)",
+        "--sos-chart-7": "var(--fb-chart-7)",
+        "--sos-chart-8": "var(--fb-chart-8)"
+      }
+    }
+  }
+}

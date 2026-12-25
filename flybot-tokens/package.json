@@ -1,0 +1,20 @@
+{
+  "name": "@agrhub/flybot-tokens",
+  "version": "0.1.0",
+  "private": true,
+  "description": "FlyBot design tokens (colour, type, spacing, radius, shadow, motion) as JSON, CSS custom properties and self-hosted Outfit + Inter fonts.",
+  "type": "module",
+  "files": ["tokens", "dist", "fonts", "THIRD_PARTY_NOTICES.md"],
+  "exports": {
+    "./tokens.json": "./tokens/flybot.tokens.json",
+    "./css": "./dist/flybot.css",
+    "./sos-aliases.css": "./dist/sos-aliases.css",
+    "./fonts.css": "./dist/fonts.css"
+  },
+  "engines": { "node": ">=18" },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "check": "node scripts/check.mjs",
+    "test": "node --test test/check.test.mjs"
+  }
+}
