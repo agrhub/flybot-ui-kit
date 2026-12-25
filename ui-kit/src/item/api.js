@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: MIT
 // The REST client of an item: /apps/<id>/<path>, the console's token (localStorage "streamos.token", same origin) as a
 // Bearer, JSON in and out. A 401 marks the page as signed out (the sign-in screen shows); errors are ApiError.
 import { readStorage, writeStorage } from '@kit/utils/storage.js'

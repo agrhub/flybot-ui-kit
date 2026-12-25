@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: MIT
 // The one module an item page imports (web/vendor/agrhub-ui/agrhub-ui.js, put there by tools/sync-ui):
 //   import { createItemApp, ref, computed, Icons, ElMessage, StatCard, PageHeader } from './vendor/agrhub-ui/agrhub-ui.js'
 // It re-exports Vue (with the template compiler), vue-router, vue-i18n, Element Plus, its icons (as `Icons`), the AgrHub

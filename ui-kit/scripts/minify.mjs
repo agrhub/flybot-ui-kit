@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: MIT
 // Vite keeps the whitespace of an ES library; the items load the bundle as is, so it is minified here (esbuild, with vite)
 import { transform } from 'esbuild'
 import { readFileSync, writeFileSync } from 'node:fs'

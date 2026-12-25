@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: MIT
 // The language of an item page: the StreamOS console's choice (localStorage "sos.lang"), ?lang=, else the browser's.
 // t(key, params) looks a key up in the item's messages (flat keys with dots work, as do nested objects), then English,
 // then shows the key; {name} placeholders are filled from params. The kit's components read their own strings through

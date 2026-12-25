@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: MIT
 // Accessibility of Element Plus parts, without changing Element Plus: the scrolling body of a drawer or a dialog (teleported to
 // <body>) is reachable with the keyboard (axe: scrollable-region-focusable); a switch whose only label is its active/inactive
 // text gets that text as its accessible name (axe: label). Started once per page.

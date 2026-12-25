@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: MIT
 import { describe, it, expect, beforeEach, vi } from 'vitest'
 import { createItemI18n, format } from '../src/item/i18n.js'
 import { createApi, ApiError } from '../src/item/api.js'

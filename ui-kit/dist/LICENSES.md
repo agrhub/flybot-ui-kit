@@ -4,8 +4,8 @@ Made by `ui-kit/scripts/licenses.mjs` from `ui-kit/package-lock.json`; only Apac
 
 | part | version | licence | source |
 |---|---|---|---|
-| AgrHub UI kit (agrhub-media-core/ui) | see BUILD.json | AgrHub, first party | https://github.com/agrhub/agrhub-media-core |
-| item layer (streamos-marketplace/ui-kit/src) | 1.0.0 | Apache-2.0 | ui-kit/src |
+| AgrHub UI kit (agrhub-media-core/ui) | see BUILD.json | MIT (AgrHub, first party) | https://github.com/agrhub/agrhub-media-core |
+| item layer (streamos-marketplace/ui-kit/src) | 1.0.0 | MIT | ui-kit/src |
 | @babel/helper-string-parser | 7.29.20 | MIT | https://github.com/babel/babel |
 | @babel/helper-validator-identifier | 7.29.20 | MIT | https://github.com/babel/babel |
 | @babel/parser | 7.29.21 | MIT | https://github.com/babel/babel |

@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: MIT
 // Data helpers of the management pages: useList (search, filters, sort, pagination of rows held in the page),
 // useResource (load with loading / error states, optional polling), confirmDelete.
 import { computed, onBeforeUnmount, onMounted, reactive, ref, toValue, watch } from 'vue'

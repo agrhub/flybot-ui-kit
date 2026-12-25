@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: MIT
 // LICENSES.md of the bundle: every npm package that ends up in agrhub-ui.js / agrhub-ui.css (the runtime dependency
 // tree of package.json "dependencies"), its exact version and licence. Fails when a licence is not Apache-2.0, MIT,
 // BSD or ISC (PLAN §6).  node scripts/licenses.mjs > LICENSES.md
@@ -33,8 +33,8 @@ Made by \`ui-kit/scripts/licenses.mjs\` from \`ui-kit/package-lock.json\`; only 
 
 | part | version | licence | source |
 |---|---|---|---|
-| AgrHub UI kit (agrhub-media-core/ui) | see BUILD.json | AgrHub, first party | https://github.com/agrhub/agrhub-media-core |
-| item layer (streamos-marketplace/ui-kit/src) | ${pkg.version} | Apache-2.0 | ui-kit/src |
+| AgrHub UI kit (agrhub-media-core/ui) | see BUILD.json | MIT (AgrHub, first party) | https://github.com/agrhub/agrhub-media-core |
+| item layer (streamos-marketplace/ui-kit/src) | ${pkg.version} | MIT | ui-kit/src |
 ${rows.join('\n')}
 
 No font files are bundled: the design's Outfit and Inter (SIL OFL) are not in the allowed list, so the pages use the

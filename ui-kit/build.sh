@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# SPDX-License-Identifier: Apache-2.0
+# SPDX-License-Identifier: MIT
 # Builds the marketplace's prebuilt AgrHub UI kit: ui-kit/dist/{agrhub-ui.js,agrhub-ui.css,BUILD.json,LICENSES.md}.
 # The kit's source is the master copy agrhub-media-core/ui at SOURCE's REF (+ PICKs); it is checked out into .cache/
 # and never copied into this repo. Vue, vue-router, vue-i18n, Element Plus and its icons (exact versions: package.json,

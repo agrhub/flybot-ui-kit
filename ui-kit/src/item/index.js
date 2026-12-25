@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: MIT
 // The item layer: what a StreamOS marketplace item adds on top of the AgrHub kit (docs/UI.md)
 export { createItemApp, createPublicApp } from './createItemApp.js'
 export { useItem, ITEM_KEY } from './context.js'

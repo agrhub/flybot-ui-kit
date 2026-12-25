@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: MIT
 // The theme of an item page follows the StreamOS console: localStorage "sos.theme" ("light" | "dark", none = the
 // device's setting, prefers-color-scheme). The kit's useTheme() (ThemeToggle, the "More" sheet) drives <html class=dark>;
 // this keeps both in step, both ways, and across tabs. The item's brand primary comes from utils/palette.js.

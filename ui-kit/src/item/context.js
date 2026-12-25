@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: MIT
 // The state an item page shares: its id, name, the status it answered, the sign-in state, the API client.
 // useItem() from any component of the page; createItemApp() fills it.
 import { inject, reactive } from 'vue'

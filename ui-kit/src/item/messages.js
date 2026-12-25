@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: MIT
 // The item layer's own strings, under "item." (an item can override any of them in its messages).
 export default {
   en: {

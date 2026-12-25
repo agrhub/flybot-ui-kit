@@ -1,4 +1,4 @@
-/* SPDX-License-Identifier: Apache-2.0
+/* SPDX-License-Identifier: MIT
    The item layer's styles, after Element Plus and the kit's tokens.css / settings-layout.css. Colours only through
    tokens: the --el-* variables of the kit and the chart-1..8 / risk tokens of the design (docs/design/flybot/tokens.json). */
 :root {

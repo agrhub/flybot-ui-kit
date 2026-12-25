@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: MIT
 // One ES module (agrhub-ui.js) and one stylesheet (agrhub-ui.css) with everything an item page needs: Vue (with the
 // template compiler, so items keep `template:` strings and need no build), vue-router, vue-i18n, Element Plus, its
 // icons, the AgrHub kit (.cache/kit, the master's ui/ checked out by build.sh) and the item layer (src/item).

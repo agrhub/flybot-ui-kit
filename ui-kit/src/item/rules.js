@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: MIT
 // Element Plus form rules with the item's strings: requiredRule(t), emailRule(t), minLengthRule(t, 8), sameAs(t, () => form.password)
 export const requiredRule = (t) => ({ required: true, message: t('item.required'), trigger: 'blur' })
 export const emailRule = (t) => ({ type: 'email', message: t('item.signIn.badEmail'), trigger: 'blur' })

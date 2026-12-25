@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: MIT
 // dist/BUILD.json: what the bundle was built from (no time stamp: a rebuild of the same sources gives the same file)
 import { createHash } from 'node:crypto'
 import { readFileSync, writeFileSync } from 'node:fs'

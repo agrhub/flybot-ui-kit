@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: Apache-2.0
+# SPDX-License-Identifier: MIT
 """uicheck: the UI rules of an item (docs/UI.md, PLAN §6 "UI"): the AgrHub kit vendored as built, no hard-coded colours,
 an accessibility audit without serious/critical findings, screenshots in light and dark.
 

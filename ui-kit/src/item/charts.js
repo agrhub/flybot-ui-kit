@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: MIT
 // Chart series colours: the design's chart-1..8 tokens (the same in both themes), in order; label series, never colour alone.
 export const CHART_COLORS = 8
 export const chartColor = (i) => `var(--agrhub-chart-${(i % CHART_COLORS) + 1})`
