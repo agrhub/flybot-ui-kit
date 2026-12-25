@@ -1,0 +1,26 @@
+{
+  "name": "@streamos-marketplace/agrhub-ui-kit",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Build tooling of the marketplace's prebuilt AgrHub UI kit (ui-kit/dist). Items never install this: they get dist/ through tools/sync-ui.",
+  "type": "module",
+  "license": "Apache-2.0",
+  "scripts": {
+    "build": "vite build",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@element-plus/icons-vue": "2.3.2",
+    "element-plus": "2.14.10",
+    "vue": "3.5.48",
+    "vue-i18n": "9.14.5",
+    "vue-router": "4.6.5"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-vue": "5.2.4",
+    "@vue/test-utils": "2.4.11",
+    "happy-dom": "15.11.7",
+    "vite": "6.4.6",
+    "vitest": "3.2.7"
+  }
+}

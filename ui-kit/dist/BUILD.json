@@ -1,0 +1,25 @@
+{
+  "version": "1.0.0",
+  "kit": {
+    "repo": "https://github.com/agrhub/agrhub-media-core",
+    "ref": "v3.2.0",
+    "commit": "3822a28e0815dc8d3af558ca4d35be71a7d7e68d",
+    "picks": [
+      "5fcc7f298985d70dead915431cb70ebcb9592f9c",
+      "117c05e104988b6cdc9a7a2acd0472fcbacc9ac9",
+      "6880b2c767933e3573b5488757073145b8e6e70f"
+    ]
+  },
+  "bundled": {
+    "@element-plus/icons-vue": "2.3.2",
+    "element-plus": "2.14.10",
+    "vue": "3.5.48",
+    "vue-i18n": "9.14.5",
+    "vue-router": "4.6.5"
+  },
+  "files": {
+    "agrhub-ui.js": "5e6e1176296c6bd4b29082883b799b4ee7548a68d43049e1dc706c4ba53c7720",
+    "agrhub-ui.css": "903aa67f6569f9e8899c37a3a2539c8df80635bcebd78dbaedc1c86d93606204",
+    "LICENSES.md": "d63f0f0c58a6af73bf802e4966afe6e05131340a1fb285a6431050ed6d4d47d1"
+  }
+}

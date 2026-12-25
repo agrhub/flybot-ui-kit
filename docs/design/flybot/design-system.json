@@ -1,0 +1,43 @@
+{
+ "v": 3,
+ "layout": "files",
+ "createdOnFiles": {
+  "v": 1,
+  "at": "2026-12-23T12:00:00Z"
+ },
+ "title": "Flybot design system",
+ "namespace": "Flybot",
+ "libraries": [],
+ "sections": {},
+ "groups": [
+  "Logos"
+ ],
+ "assetGroups": {
+  "Logos": {
+   "name": "Logos",
+   "tile": "l",
+   "order": [
+    "flybot-logo.png"
+   ],
+   "files": {
+    "flybot-logo.png": {
+     "name": "flybot-logo.png",
+     "blob": "d5d257683b97536314d415cbb04a7edc",
+     "size": 44520,
+     "type": "image/png"
+    }
+   }
+  }
+ },
+ "blobs": {},
+ "docs": {
+  "readme": "project/README.md",
+  "sections": []
+ },
+ "lastChange": {
+  "by": "Claude",
+  "at": "2026-12-24T09:00:00Z",
+  "via": "Claude Code",
+  "note": "Added TabsDragHandlePopoverFocusTrap"
+ }
+}

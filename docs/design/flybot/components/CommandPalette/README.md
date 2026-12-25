@@ -1,0 +1,6 @@
+A keyboard-first launcher for jumping to pages, cameras and actions (opened with `Ctrl/Cmd + K`), built on `el-dialog` plus a search input and grouped list. The app has none today, so this is extrapolated; confirm before first use.
+
+- Panel `surface-raised`, `radius-2xl`, `shadow-soft` on a dimmed scrim, 520px wide, top-aligned; search field first (same as `SearchBar`, without its own border), results grouped under 12px 600 `text-secondary` headings (Go to, Actions, Cameras).
+- Highlighted row on `primary-light-9` with `primary` text and 600 weight; the matched part of each label in `primary`; shortcut hints as `KeyboardShortcut` keycaps at the right; footer line explains arrows, Enter and Esc.
+- Combobox pattern: input has `role="combobox"` with `aria-activedescendant`; arrows move, Enter runs, Esc closes and focus returns to the trigger. Also reachable from a visible search button for pointer and touch users.
+- Show recent items before typing; "No results" through `EmptyState`. Only commands the user is allowed to run (roles), strings through vue-i18n. Opening and closing do not animate under `prefers-reduced-motion: reduce`.

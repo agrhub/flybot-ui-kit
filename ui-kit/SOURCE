@@ -1,0 +1,9 @@
+# Where the AgrHub UI kit comes from: the master copy agrhub-media-core/ui (never edited here).
+# build.sh checks out REPO at REF and applies PICK (upstream commits not yet in REF, in order), then builds dist/.
+# Change REF (and drop the PICKs it contains) when the master moves, run ui-kit/build.sh, then tools/sync-ui --all.
+REPO=https://github.com/agrhub/agrhub-media-core
+REF=v3.2.0
+# feat/ui-settings-layout: SettingsToc + settings-layout.css (CamOS v3.2.0 ships them; not merged into v3.2.0 yet)
+PICK=5fcc7f298985d70dead915431cb70ebcb9592f9c
+PICK=117c05e104988b6cdc9a7a2acd0472fcbacc9ac9
+PICK=6880b2c767933e3573b5488757073145b8e6e70f

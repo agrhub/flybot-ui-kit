@@ -1,0 +1,8 @@
+<!-- @dsCard group="Forms" height=210 -->
+<!doctype html><html><head><meta charset="utf-8"><style>
+body{margin:0;padding:20px;background:var(--page-bg);color:var(--text-primary);font:14px/22px var(--font-sans)}
+.g{display:flex;flex-direction:column;gap:14px}.o{display:flex;gap:12px;align-items:center;color:var(--text-primary)}.o small{color:var(--text-secondary);font-size:13px}
+.tr{width:40px;height:22px;box-sizing:border-box;border-radius:var(--radius-full);background:var(--text-secondary);position:relative;flex:none}
+.tr::after{content:"";position:absolute;left:2px;top:2px;width:18px;height:18px;border-radius:50%;background:var(--surface-raised)}
+.tr.on{background:var(--primary)}.tr.on::after{left:20px;background:var(--on-primary)}
+.tr.f{box-shadow:0 0 0 2px var(--page-bg),0 0 0 4px var(--primary)}.dis{opacity:.5}</style></head><body><div class="g"><div class="o"><span class="tr on" role="switch" aria-checked="true"></span>Quiet hours <small>On</small></div><div class="o"><span class="tr" role="switch" aria-checked="false"></span>Telegram alerts <small>Off</small></div><div class="o"><span class="tr on f" role="switch" aria-checked="true"></span>Focused</div><div class="o dis"><span class="tr" role="switch" aria-checked="false" aria-disabled="true"></span>Disabled</div></div></body></html>

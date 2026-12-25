@@ -1,0 +1,8 @@
+The app's main navigation (`AppSidebar.vue`): an `el-menu` on a `surface` column with a 1px right `border`, 240px wide (256px on large screens) and 64px when collapsed.
+
+- Header: mascot logo at 36px, brand name 18px 600 and tagline 12px `text-secondary`, with a collapse toggle (`el-button text circle`).
+- Items 44px high, `radius-xl`, 4px apart, icon plus label from Element Plus icons (Odometer, VideoCamera, Document, DataAnalysis, Place, Notebook, MapLocation...). Hover `fill-light`; active item on `primary-light-9` with 600 weight and `primary` text.
+- Collapsed: icon only, centred, 64px wide. Every item has an `el-tooltip` (placement right, `show-after` 100 ms) in the `Tooltip` style: `text-primary` fill, `page-bg` text, 12px, `radius-md`, with an arrow pointing at the icon; it opens on hover and on keyboard focus, and each item keeps an `aria-label`. The Add camera footer button becomes a 36px round icon button with the same tooltip.
+- Optional popover (not in the app today): an item with sub-destinations, such as Cameras, may open a `Popover`-style flyout to the right on click or Enter, with a 12px 600 heading and a short list of links (recent cameras, all cameras). Same panel as `Popover` (`surface-raised`, `radius-xl`, `shadow-soft`, 220px); Escape closes it and returns focus to the icon. Use a tooltip when the item only needs a name, a popover only when it adds real choices. Never both on one item.
+- Footer holds the single primary action (Add camera), for roles that may manage cameras.
+- Phones use the bottom tab bar (`MobileTabBar`) with a "More" sheet instead of this sidebar.
