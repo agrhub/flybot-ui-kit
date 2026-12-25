@@ -1,0 +1,10 @@
+<!-- @dsCard group="Navigation" height=190 -->
+<!doctype html><html><head><meta charset="utf-8"><style>
+body{margin:0;padding:20px;background:var(--page-bg);color:var(--text-primary);font:14px/22px var(--font-sans)}
+.t{display:flex;gap:24px;border-bottom:1px solid var(--border);max-width:520px}
+.t a{padding:10px 0;color:var(--text-regular);border-bottom:2px solid transparent;margin-bottom:-1px}
+.t a.on{color:var(--primary);border-color:var(--primary);font-weight:500}
+.sg{display:inline-flex;margin-top:24px;padding:3px;background:var(--fill-light);border-radius:var(--radius-lg);gap:2px}
+.sg span{padding:4px 14px;border-radius:var(--radius-md);color:var(--text-regular)}
+.sg .on{background:var(--primary);color:var(--on-primary);font-weight:500}
+p{margin:20px 0 0;font-size:13px;color:var(--text-secondary)}</style></head><body><div class="t" role="tablist"><a role="tab" class="on" aria-selected="true">Overview</a><a role="tab">History</a><a role="tab">Settings</a></div><div class="sg" role="group" aria-label="Period"><span>Hour</span><span class="on">Day</span><span>Month</span></div><p>Tabs switch sections of one page; the segmented control switches the view of the same data.</p></body></html>

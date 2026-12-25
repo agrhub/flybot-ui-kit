@@ -1,0 +1,43 @@
+#!/usr/bin/env python3
+# SPDX-License-Identifier: MIT
+"""lint-ui: the UI rules of an item that can be read from its files (docs/UI.md).
+
+  tools/lint-ui ITEM_DIR...     no hard-coded colour in web/ (hex, rgb()/hsl(), named colours in colour properties; not vendor/),
+                                no old StreamOS glass style (--sos-*, --glass*, gradients, backdrop-filter, the old streamos.theme key),
+                                and the kit vendored as built (tools/sync-ui --check)
+
+Colours come from tokens: the --el-* variables (status: the component's type), --agrhub-chart-1..8 for chart series, and
+the item's brand given once as `brand: '#rrggbb'` to createItemApp. A line that must keep a literal (a colour a camera
+draws on a frame, a print style) ends with the comment `lint-ui: allow` and says why.
+"""
+import os
+import sys
+
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.realpath(__file__)), "lib"))
+import uicheck  # noqa: E402
+
+
+def main():
+    items = [a for a in sys.argv[1:] if not a.startswith("-")]
+    if not items or "-h" in sys.argv or "--help" in sys.argv:
+        print(__doc__)
+        sys.exit(0 if items else 2)
+    bad = 0
+    for item in items:
+        item = os.path.abspath(item.rstrip("/"))
+        rel = os.path.relpath(item, uicheck.ROOT)
+        found = uicheck.colour_findings(item)
+        sync = uicheck.sync_problems(item) if uicheck.web_dir(item) else []
+        for f, n, text, why in found:
+            print("%s/%s:%d: %s\n    %s" % (rel, f, n, why, text))
+        for p in sync:
+            print("%s: %s" % (rel, p))
+        if found or sync:
+            bad += 1
+        else:
+            print("ok  %s" % rel)
+    sys.exit(1 if bad else 0)
+
+
+if __name__ == "__main__":
+    main()

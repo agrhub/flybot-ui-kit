@@ -1,0 +1,9 @@
+<!-- @dsCard group="Forms" height=250 -->
+<!doctype html><html><head><meta charset="utf-8"><style>
+body{margin:0;padding:20px;background:var(--page-bg);color:var(--text-primary);font:14px/22px var(--font-sans)}
+.g{display:flex;flex-direction:column;gap:12px}.o{display:flex;gap:10px;align-items:center;color:var(--text-regular)}.o .t{color:var(--text-primary)}
+.rd{width:16px;height:16px;box-sizing:border-box;border-radius:50%;border:1px solid var(--border);background:var(--surface-raised);display:flex;align-items:center;justify-content:center}
+.rd.on{border-color:var(--primary);background:var(--primary)}.rd.on::after{content:"";width:6px;height:6px;border-radius:50%;background:var(--on-primary)}
+.rd.f{box-shadow:0 0 0 2px var(--page-bg),0 0 0 4px var(--primary)}.dis{opacity:.5}
+.sg{display:inline-flex;padding:3px;background:var(--fill-light);border-radius:var(--radius-lg);gap:2px;margin-top:20px}
+.sg span{padding:4px 14px;border-radius:var(--radius-md);color:var(--text-regular)}.sg .on{background:var(--primary);color:var(--on-primary);font-weight:600}</style></head><body><div class="g" role="radiogroup" aria-label="Trap type"><div class="o"><span class="rd on"></span><span class="t">Sticky card</span></div><div class="o"><span class="rd"></span><span class="t">Lure trap</span></div><div class="o"><span class="rd f"></span><span class="t">Focused</span></div><div class="o dis"><span class="rd"></span><span class="t">Disabled</span></div></div><div class="sg" role="radiogroup" aria-label="Layout"><span class="on" role="radio" aria-checked="true">Grid</span><span role="radio" aria-checked="false">Single</span></div></body></html>

@@ -1,0 +1,7 @@
+<!-- @dsCard group="Overlays" height=130 -->
+<!doctype html><html><head><meta charset="utf-8"><style>
+body{margin:0;padding:20px;background:var(--page-bg);color:var(--text-primary);font:14px/22px var(--font-sans)}
+.w{position:relative;display:inline-block;margin-top:44px}
+.btn{font:inherit;padding:8px 16px;border-radius:var(--radius-xl);border:1px solid var(--border);background:var(--surface-raised);color:var(--text-primary)}
+.tip{position:absolute;bottom:calc(100% + 10px);left:50%;transform:translateX(-50%);white-space:nowrap;background:var(--text-primary);color:var(--page-bg);font-size:12px;line-height:18px;padding:6px 10px;border-radius:var(--radius-md)}
+.tip::after{content:"";position:absolute;top:100%;left:50%;margin-left:-5px;border:5px solid transparent;border-top-color:var(--text-primary)}</style></head><body><div class="w"><button class="btn" aria-describedby="t">Threshold</button><div class="tip" id="t" role="tooltip">Alerts fire above this many flies per trap per day</div></div></body></html>

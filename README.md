@@ -1,72 +1,44 @@
-# @agrhub/flybot-tokens
+# FlyBot UI kit
 
-The FlyBot design tokens in one place: colour (dark and light), typography, spacing, radius, shadow, motion, and self-hosted Outfit + Inter fonts. One JSON file is the source; CSS is generated from it with a zero-dependency Node script.
+The AgrHub design system (FlyBot) as a ready-to-use UI kit for Vue 3 pages: one prebuilt ES module and one stylesheet,
+no build step and no network needed by the page that uses it. Used by the StreamOS marketplace items and meant to be
+reused by any AgrHub project (CamOS, RealGIS, CloudyTV, VidGen, new apps).
 
-Status: `private: true`, version 0.1.0, not published to any registry. **No LICENSE file is included on purpose**: choosing the licence is the owner's decision. Until one is added, nothing here is licensed for reuse (the bundled fonts keep their own OFL licences, see `THIRD_PARTY_NOTICES.md`).
+| path | what |
+|---|---|
+| `ui-kit/dist/` | the prebuilt kit: `agrhub-ui.js` (Vue 3.5 with the template compiler, vue-router 4, vue-i18n 9, Element Plus 2 + icons, the AgrHub kit and the item layer), `agrhub-ui.css`, `BUILD.json` (what it was built from, SHA-256s), `LICENSES.md` (every bundled package and its licence) |
+| `ui-kit/src/item/` | the item layer: `createItemApp` / `createPublicApp`, app shell (sidebar, top bar, phone tab bar), sign-in / sign-up / forgot-password, About, settings layout, StatusTag, StateBlock, charts (chart-1..8), ListToolbar, `useList` / `useResource`, form rules; theme (`sos.theme`, `prefers-color-scheme`) and language (vi, en, + 4) |
+| `ui-kit/build.sh` | rebuilds `dist/` (see below) |
+| `docs/design/flybot/` | the design system reference: brand book, `tokens.json`, every component's guidelines and live preview |
+| `docs/UI.md` | how to use the kit: page set per app type, components, do/don't, accessibility (WCAG 2.1 AA), phone/iPad widths, migration recipe |
+| `flybot-tokens/` | the FlyBot design tokens as a package: `tokens/flybot.tokens.json` (source), generated `dist/*.css` (`--fb-*` custom properties, optional `--sos-*` aliases, fonts), self-hosted Outfit + Inter woff2. Build and verify with `cd flybot-tokens && npm run build && npm run check && npm test` (Node 18+, no dependencies). Its check compares the tokens with `docs/design/flybot/tokens.json`; the kit's `ui-kit/dist/agrhub-ui.css` is not generated from it (no `--fb-*` there), but the FlyBot colours it sets agree with it |
+| `tools/sync-ui`, `tools/lint-ui`, `tools/lib/uicheck.py` | vendor `dist/` into an app's `web/vendor/agrhub-ui/` and check it; lint (no colour literals, tokens only) |
 
-## Contents
+## Use it in a page
 
-| Path | What |
-| --- | --- |
-| `tokens/flybot.tokens.json` | Source of truth, W3C design-tokens style (`$type`, `$value`, `$description`). Colours: `$value` is light, `$extensions.flybot.dark` the dark value. Also holds the contrast pairs the check enforces and the `--sos-*` alias map. |
-| `dist/flybot.css` | `--fb-*` custom properties. `:root` = light, `html.dark` = dark (only values that differ). |
-| `dist/sos-aliases.css` | Optional `--sos-*` names (StreamOS) that point at `--fb-*`. Load after `flybot.css`. |
-| `dist/fonts.css` | `@font-face` for "Outfit" and "Inter", `font-display: swap`, relative `../fonts/` urls. |
-| `fonts/` | Variable woff2 (Outfit: latin, latin-ext; Inter: latin, latin-ext, vietnamese) and the OFL texts. |
-| `scripts/build.mjs`, `scripts/check.mjs` | Generate / verify. `test/` self-tests the check. |
+Copy `ui-kit/dist/` into your app (for example `web/vendor/agrhub-ui/`), then:
 
-## Use
-
-Install without a registry, from a clone or by git:
-
-```sh
-npm install /path/to/flybot-ui-kit            # or: npm install git+https://github.com/agrhub/flybot-ui-kit.git#feat/flybot-tokens
+```html
+<link rel="stylesheet" href="./vendor/agrhub-ui/agrhub-ui.css">
+<script type="module">
+  import { createItemApp } from './vendor/agrhub-ui/agrhub-ui.js'
+  createItemApp({ id: 'my-app', name: { en: 'My app', vi: 'Ứng dụng của tôi' }, routes: [/* ... */] }).mount('#app')
+</script>
 ```
 
-or copy `dist/` and `fonts/` side by side (fonts.css expects `../fonts/`). Then:
+Pin a release: take `dist/` from a tag (or add this repo as a git submodule at a tag) and never edit the copy.
+`docs/UI.md` has the full API and page patterns (written for the StreamOS marketplace; the paths `apps/<slug>` and
+`tools/...` there refer to that repo's layout).
 
-```css
-@import "@agrhub/flybot-tokens/fonts.css";
-@import "@agrhub/flybot-tokens/css";
-@import "@agrhub/flybot-tokens/sos-aliases.css"; /* only if you still use --sos-* names */
-body { background: var(--fb-page-bg); color: var(--fb-text-primary); font-family: var(--fb-font); }
-```
+## Build
 
-Commands: `npm run build` (regenerate `dist/`), `npm run check` (CI gate), `npm test`. After editing the JSON always run `npm run build` and commit `dist/`.
+`ui-kit/build.sh` checks out the AgrHub kit master (`agrhub-media-core/ui`, ref in `ui-kit/SOURCE`), tests the item
+layer and builds `dist/`; `ui-kit/build.sh --src DIR` builds from a local kit folder; `--check` fails when `dist/` is not
+reproducible. The master repository is private, so rebuilding from source needs access to it; using `dist/` needs
+nothing. Node 22 and git.
 
-## Dark is the default
+## Licence
 
-This is the products' rule, not a CSS media query: `:root` holds the light set and `html.dark` the dark set, and **the app adds `class="dark"` on `<html>` unless the user explicitly chose light** (add it in a tiny inline script in `<head>` to avoid a flash). A page without that class renders light. Colour is only ever used through the tokens; light mode uses the deeper `--fb-primary` (#007a4d) so text reaches 4.5:1, dark mode uses mint (#3ecf8e) with `--fb-on-primary` ink on filled controls. `--fb-brand` (#3ecf8e) is decorative in light (2:1 on white).
-
-## What the check enforces (`npm run check`)
-
-1. `dist/*.css` equals what `build.mjs` generates from the JSON (drift).
-2. Every family in the font stacks is a registered `@font-face` family (or a generic/known system font); font files and OFL texts exist; `font-display: swap`.
-3. WCAG AA 4.5:1 for the listed text-on-surface pairs in both themes (text-primary/regular/secondary/muted and primary, success, warning, danger, info on `page-bg` and `surface-raised`; `on-primary` on `primary`).
-4. No external hosts or `@import` in the CSS or JSON (no Google Fonts); `url()` are relative; alias targets exist.
-
-## How the products consume it
-
-- StreamOS console: `console/src/styles/flybot.css` is a copy of the light/dark sets; `theme.css` maps `--sos-*` and Element Plus `--el-*` onto `--fb-*`; fonts self-hosted. Target: import `dist/flybot.css` + `fonts.css` instead of the copy, keep `theme.css`.
-- StreamOS marketplace items: `tools/restyle-items/tokens.css` embeds a subset plus `--sos-*` aliases for the 377 item stylesheets. Target: `flybot.css` + `sos-aliases.css`.
-- StreamStore portal-ui: `src/flybot.css` copy, Inter via `@fontsource-variable`. Target: this package's fonts.
-- StreamOS Hub (apphost): `fonts.css` + woff2 copy under `apphost/.../fonts`.
-
-Not tokenised here (product-specific): the logo mark purples (`--sos-brand`, `--sos-brand-2`), console layout sizes (`--sos-sidebar-w`, `--sos-tap`...), Element Plus `--el-*` mappings, and the console's `prefers-contrast: more` override.
-
-## Differences found between the copies (canonical = the FlyBot design-system artifact)
-
-Compared: artifact `project/tokens.json` vs StreamOS console (`feat/ip-camera-page`) vs marketplace `tokens.css` vs StreamStore portal-ui (`feat/streamos-unified-brand`). The artifact and the StreamOS console agree on every colour, spacing, radius and shadow value. Deviations:
-
-| Token | Artifact / StreamOS / marketplace | StreamStore |
-| --- | --- | --- |
-| `--fb-warning` (light) | `#9a6200` | `#8a5600` |
-| `--fb-info` (light) | `#6b6e73` | `#62666b` |
-| `--fb-font` | `"Outfit", "Inter", system-ui, -apple-system, sans-serif` (artifact); products add `"Segoe UI"` before `sans-serif` | additionally leads with `"Outfit Variable"` (the family name registered by `@fontsource-variable/outfit`) |
-
-- Font stack: the artifact has no `"Segoe UI"`; StreamOS console, marketplace and StreamStore add it. The kit follows the artifact (`system-ui` already resolves to Segoe UI on Windows).
-- Marketplace `tokens.css` is a subset: it lacks `brand-deep`, the seven alternate-brand `primary-*` colours, `risk-*`, `space-*`, `radius-sm/lg` and `shadow-active-ring`. Values it has equal the artifact. It also defines extra `--sos-*` aliases (`surface-2`, `glass*`, `blur`, `wallpaper`, `*-bg`), kept in `sos-aliases.css`.
-- Font loading: StreamOS uses `format("woff2")` with plain family names "Outfit"/"Inter"; StreamStore declares Inter with `format('woff2-variations')` from `node_modules` and relies on a separate "Outfit Variable" face. The kit registers plain "Outfit" and "Inter" only.
-- Font files: the StreamOS Hub copy (`apphost/.../fonts/fonts.css`) uses different relative paths but the same faces and unicode ranges.
-- Artifact README says fonts come from Google Fonts; the products (and this kit) self-host instead.
-- Artifact `text-secondary` is documented as 4.5:1 on `page-bg`; all pairs listed above pass in both themes.
+MIT (`LICENSE`), for the kit, the item layer, the tools and the design reference. Bundled third-party packages keep
+their own licences (all MIT / ISC / Apache-2.0 / BSD), listed in `ui-kit/dist/LICENSES.md`. Fonts: the design names
+Outfit/Inter (SIL OFL); the kit does not ship them and uses the system UI font. `flybot-tokens/fonts/` does ship Outfit and Inter (variable woff2) under their SIL OFL licences, see `flybot-tokens/THIRD_PARTY_NOTICES.md`.

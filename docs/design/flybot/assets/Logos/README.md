@@ -1,0 +1,1 @@
+FlyBot mascot: a round bee with teal wings, drawn in flat pastel yellow, honey stripes and brown. It is a full-colour PNG (512 x 512, transparent) used as app icon, favicon and login mark; copy it verbatim, never recolour. Its honey yellow and teal belong to the mascot only: UI chrome stays in the brand green. Keep clear space of a quarter of its width.

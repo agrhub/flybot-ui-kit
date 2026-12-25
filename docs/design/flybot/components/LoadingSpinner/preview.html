@@ -1,0 +1,11 @@
+<!-- @dsCard group="Feedback" height=250 -->
+<!doctype html><html><head><meta charset="utf-8"><style>
+body{margin:0;padding:20px;background:var(--page-bg);color:var(--text-primary);font:14px/22px var(--font-sans)}
+@keyframes sp{to{transform:rotate(360deg)}}
+.r{display:flex;gap:28px;align-items:center;margin-bottom:20px}.sp{border-radius:50%;border:2px solid var(--primary-light-7);border-top-color:var(--primary);animation:sp .8s linear infinite}
+.s{width:16px;height:16px}.m{width:24px;height:24px}.l{width:40px;height:40px;border-width:3px}
+.ov{position:relative;max-width:300px;height:100px;border:1px solid var(--border);border-radius:var(--radius-2xl);background:var(--surface-raised)}.ov::after{content:"";position:absolute;inset:0;border-radius:var(--radius-2xl);background:var(--surface-raised);opacity:.7}
+.ov .sp{position:absolute;z-index:1;left:50%;top:50%;margin:-12px 0 0 -12px}
+button{font:inherit;font-weight:500;padding:8px 16px;border-radius:var(--radius-xl);border:1px solid var(--primary);background:var(--primary);color:var(--on-primary);display:inline-flex;gap:8px;align-items:center;opacity:.85}
+button .sp{width:14px;height:14px;border-color:var(--on-primary);border-top-color:transparent}
+@media (prefers-reduced-motion:reduce){.sp{animation-duration:2.4s}}</style></head><body><div class="r" role="status" aria-label="Loading"><span class="sp s"></span><span class="sp m"></span><span class="sp l"></span></div><div class="r"><button disabled><span class="sp"></span>Saving</button></div><div class="ov" aria-busy="true"><span class="sp m"></span></div></body></html>
