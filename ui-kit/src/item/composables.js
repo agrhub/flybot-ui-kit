@@ -8,9 +8,11 @@ import { ElMessageBox } from 'element-plus'
  * Both return a reactive object: in a template, list.search, list.pageRows, res.data (no .value).
  * useList(() => res.data, { fields: ['name', 'zone'], filters: { state: (row, value) => row.state === value }, pageSize: 20 })
  * -> { search, filters, page, pageSize, sort, filtered, pageRows, total, onSort }
+ * A filter whose value is '', null or undefined is off: a cleared el-select sets undefined.
  */
 export function useList(rows, { fields = [], filters = {}, pageSize = 20, sort = null } = {}) {
   const search = ref('')
+  const off = (v) => v === '' || v === null || v === undefined
   const values = reactive(Object.fromEntries(Object.keys(filters).map((k) => [k, ''])))
   const page = ref(1)
   const size = ref(pageSize)
@@ -19,7 +21,7 @@ export function useList(rows, { fields = [], filters = {}, pageSize = 20, sort =
     const q = search.value.trim().toLowerCase()
     let list = (toValue(rows) || []).filter((row) => {
       if (q && !fields.some((f) => String(row[f] ?? '').toLowerCase().includes(q))) return false
-      return Object.entries(filters).every(([k, test]) => values[k] === '' || values[k] === null || test(row, values[k]))
+      return Object.entries(filters).every(([k, test]) => off(values[k]) || test(row, values[k]))
     })
     if (order.value && order.value.prop) {
       const { prop, order: dir } = order.value

@@ -22,6 +22,7 @@ import LanguageSwitch from './LanguageSwitch.vue'
 import { useItem } from './context.js'
 import { consoleToken } from './api.js'
 import { initialsLogo } from './theme.js'
+import { menuName } from './a11y.js'
 
 // The app shell of an item (the kit's AppShell): its menu is the routes with meta.label; About and Sign out are in the
 // profile menu; the language switch and the theme are in the top bar (in "More" on phones)
@@ -56,15 +57,44 @@ const profileMenu = computed(() => [
 ])
 // Accessibility of the kit's shell, without changing the kit (agrhub-media-core/ui; reported upstream, docs/UI.md):
 // the folded menu (tablets) shows icons only: each item gets its label as its accessible name; the scrolling page area
-// is reachable with the keyboard (axe: aria-command-name, scrollable-region-focusable)
+// is reachable with the keyboard (axe: aria-command-name, scrollable-region-focusable). The name must also hold what the item
+// shows (axe: label-content-name-mismatch): a badge's number ("Clips 3" in the sidebar, "3 Clips" in the phone tab bar), a
+// short label: menuName() takes the visible words in their order and adds the label when they do not already say it.
 const shell = ref(null)
 let observer = null
+const isHidden = (el, stop) => {
+  for (let p = el; p && p !== stop; p = p.parentElement) {
+    const st = getComputedStyle(p)
+    if (st.display === 'none' || st.visibility === 'hidden') return true
+  }
+  return false
+}
+const visibleWords = (el) => {
+  const words = []
+  const walk = document.createTreeWalker(el, NodeFilter.SHOW_TEXT)
+  for (let n = walk.nextNode(); n; n = walk.nextNode()) {
+    const text = n.nodeValue.replace(/\s+/g, ' ').trim()
+    if (text && !isHidden(n.parentElement, el.parentElement)) words.push(text)
+  }
+  return words.join(' ')
+}
+// the kit writes the badge right against the label ("Clips" + "3"): read as one word, "Clips3" (axe reads it so too); a space
+// on each side of the badge keeps them two words
+const spaceBadges = (el) => {
+  el.querySelectorAll('.el-badge').forEach((b) => {
+    const blank = (n) => n && n.nodeType === 3 && /^\s+$/.test(n.nodeValue)
+    if (b.previousSibling && !blank(b.previousSibling)) b.parentNode.insertBefore(document.createTextNode(' '), b)
+    if (b.nextSibling && !blank(b.nextSibling)) b.parentNode.insertBefore(document.createTextNode(' '), b.nextSibling)
+  })
+}
 const labelMenu = () => {
   const root = shell.value && shell.value.$el
   if (!root || !root.querySelectorAll) return
   for (const entry of menu.value) {
     root.querySelectorAll('[data-tour="nav-' + entry.id + '"]').forEach((el) => {
-      if (el.getAttribute('aria-label') !== entry.label) el.setAttribute('aria-label', entry.label)
+      spaceBadges(el)
+      const name = menuName(entry.label, visibleWords(el))
+      if (el.getAttribute('aria-label') !== name) el.setAttribute('aria-label', name)
     })
   }
   const main = root.querySelector('.agrhub-shell__main')
@@ -78,7 +108,7 @@ onMounted(() => {
   const root = shell.value && shell.value.$el
   if (root && typeof MutationObserver !== 'undefined') {
     observer = new MutationObserver(() => labelMenu())
-    observer.observe(root, { childList: true, subtree: true })
+    observer.observe(root, { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ['style', 'class'] })
   }
 })
 onBeforeUnmount(() => observer && observer.disconnect())

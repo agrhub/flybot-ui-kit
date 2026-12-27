@@ -15,6 +15,9 @@
       <el-button type="primary" round native-type="submit" :icon="Unlock" :loading="busy" class="item-auth__submit" data-testid="use-token">
         {{ ctx.t('item.signIn.submit') }}
       </el-button>
+      <el-button v-if="ctx.signIn === 'optional'" link class="item-auth__skip" data-testid="sign-in-skip" @click="ctx.needSignIn = false">
+        {{ ctx.t('item.signIn.skip') }}
+      </el-button>
     </el-form>
 
     <!-- An item with its own accounts (portals, OTT): email and password -->

@@ -13,6 +13,7 @@ export default {
         hello: 'Hello', welcome: 'Sign in to continue', title: 'Sign in', token: 'API token', tokenHint: 'Paste an API token',
         tokenHelp: 'Signed in to the StreamOS console on this server? This page uses that session: reload it after you sign in there.',
         openConsole: 'Open the StreamOS console', submit: 'Sign in', wrongToken: 'This token is not accepted',
+        notEnough: 'This token is not allowed to make changes here', open: 'Sign in', signedIn: 'Signed in', skip: 'Continue without signing in',
         email: 'Email', emailHint: 'you@example.com', password: 'Password', passwordHint: 'Your password', forgot: 'Forgot password?',
         noAccount: 'No account yet?', signUp: 'Create an account', haveAccount: 'Already have an account?', back: 'Back',
         badEmail: 'Enter a valid email address', shortPassword: 'At least {n} characters'
@@ -46,6 +47,7 @@ export default {
         hello: 'Xin chào', welcome: 'Đăng nhập để tiếp tục', title: 'Đăng nhập', token: 'Mã API', tokenHint: 'Dán một mã API',
         tokenHelp: 'Đã đăng nhập console StreamOS trên máy chủ này? Trang này dùng phiên đó: tải lại trang sau khi đăng nhập ở console.',
         openConsole: 'Mở console StreamOS', submit: 'Đăng nhập', wrongToken: 'Mã này không được chấp nhận',
+        notEnough: 'Mã này không được phép thay đổi ở đây', open: 'Đăng nhập', signedIn: 'Đã đăng nhập', skip: 'Tiếp tục mà không đăng nhập',
         email: 'Email', emailHint: 'ban@vidu.com', password: 'Mật khẩu', passwordHint: 'Mật khẩu của bạn', forgot: 'Quên mật khẩu?',
         noAccount: 'Chưa có tài khoản?', signUp: 'Tạo tài khoản', haveAccount: 'Đã có tài khoản?', back: 'Quay lại',
         badEmail: 'Nhập một địa chỉ email hợp lệ', shortPassword: 'Ít nhất {n} ký tự'

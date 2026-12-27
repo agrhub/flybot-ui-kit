@@ -26,6 +26,69 @@
 html.dark {
   --agrhub-shadow-soft: 0 4px 24px -2px rgba(0, 0, 0, 0.4);
 }
+
+/* ---- filled buttons under the pointer, focused and pressed: the words keep 4.5:1 (WCAG AA) ----
+   Element Plus paints hover/focus with the light-3 tint (paler) and pressed with dark-2 (darker) whatever the words are: white
+   words on a paler fill, or near-black words on a darker one (dark mode), fall under 4.5:1. The fill moves away from the words
+   instead: the primary's two shades come from applyBrand (theme.js, per theme); these are the defaults without a brand. The
+   status types (success, warning, danger, info) get white words in light mode and the dark page's colour in dark mode, where
+   the kit's status colours are pale; their fill moves away from the words the same way. */
+:root {
+  --agrhub-shift: black;
+  --agrhub-on-status: #ffffff;
+  --agrhub-primary-hover: color-mix(in srgb, var(--el-color-primary) 88%, var(--agrhub-shift));
+  --agrhub-primary-active: color-mix(in srgb, var(--el-color-primary) 76%, var(--agrhub-shift));
+}
+html.dark {
+  --agrhub-shift: white;
+  --agrhub-on-status: var(--el-bg-color-page);
+}
+.el-button--primary:not(.is-plain):not(.is-text):not(.is-link) {
+  --el-button-hover-bg-color: var(--agrhub-primary-hover);
+  --el-button-hover-border-color: var(--agrhub-primary-hover);
+  --el-button-active-bg-color: var(--agrhub-primary-active);
+  --el-button-active-border-color: var(--agrhub-primary-active);
+}
+.el-button--primary.is-plain {
+  --el-button-active-text-color: var(--agrhub-on-primary);
+  --el-button-active-bg-color: var(--agrhub-primary-active);
+  --el-button-active-border-color: var(--agrhub-primary-active);
+}
+.el-button--success { --agrhub-status: var(--el-color-success); }
+.el-button--warning { --agrhub-status: var(--el-color-warning); }
+.el-button--danger { --agrhub-status: var(--el-color-danger); }
+.el-button--info { --agrhub-status: var(--el-color-info); }
+:is(.el-button--success, .el-button--warning, .el-button--danger, .el-button--info):not(.is-plain):not(.is-text):not(.is-link) {
+  --el-button-text-color: var(--agrhub-on-status);
+  --el-button-bg-color: var(--agrhub-status);
+  --el-button-border-color: var(--agrhub-status);
+  --el-button-hover-text-color: var(--agrhub-on-status);
+  --el-button-hover-bg-color: color-mix(in srgb, var(--agrhub-status) 88%, var(--agrhub-shift));
+  --el-button-hover-border-color: color-mix(in srgb, var(--agrhub-status) 88%, var(--agrhub-shift));
+  --el-button-active-text-color: var(--agrhub-on-status);
+  --el-button-active-bg-color: color-mix(in srgb, var(--agrhub-status) 76%, var(--agrhub-shift));
+  --el-button-active-border-color: color-mix(in srgb, var(--agrhub-status) 76%, var(--agrhub-shift));
+}
+/* a badge (the menu's counts, el-badge): its number on the status colour, white in light mode, the dark page's colour in dark
+   mode (the kit's pale dark-mode danger under white words is about 1.4:1) */
+.el-badge__content { color: var(--agrhub-on-status); }
+.el-badge__content--primary { color: var(--agrhub-on-primary); }
+:is(.el-button--success, .el-button--warning, .el-button--danger, .el-button--info).is-plain {
+  --el-button-hover-text-color: var(--agrhub-on-status);
+  --el-button-hover-bg-color: var(--agrhub-status);
+  --el-button-hover-border-color: var(--agrhub-status);
+  --el-button-active-text-color: var(--agrhub-on-status);
+  --el-button-active-bg-color: color-mix(in srgb, var(--agrhub-status) 88%, var(--agrhub-shift));
+  --el-button-active-border-color: color-mix(in srgb, var(--agrhub-status) 88%, var(--agrhub-shift));
+}
+/* a status link button (a "Delete" link): Element Plus pales its words on hover (light-5: about 1.4–2.1:1 on the light page) and darkens
+   them pressed (dark-2: 2.4–3:1 on the dark page); the kit's status colour is AA on the page, so hover and pressed keep it, a step
+   further from the page (toward black in light mode, toward white in dark mode) to show the state */
+:is(.el-button--success, .el-button--warning, .el-button--danger, .el-button--info).is-link {
+  --el-button-text-color: var(--agrhub-status);
+  --el-button-hover-link-text-color: color-mix(in srgb, var(--agrhub-status) 85%, var(--agrhub-shift));
+  --el-button-active-color: color-mix(in srgb, var(--agrhub-status) 72%, var(--agrhub-shift));
+}
 html, body { margin: 0; height: 100%; }
 #app { min-height: 100%; }
 [v-cloak] { display: none; }
@@ -118,6 +181,7 @@ code, kbd, pre { font-family: var(--agrhub-font-mono); font-size: 0.92em; }
 .item-auth__help p { margin: 0 0 4px; }
 .item-auth__error { margin-bottom: 16px; }
 .item-auth__submit { width: 100%; margin-top: 8px; }
+.item-auth__skip { width: 100%; margin: 12px 0 0; }
 .item-auth__switch { margin: 16px 0 0; text-align: center; font-size: 14px; color: var(--el-text-color-secondary); }
 .item-auth__row-end { display: flex; justify-content: flex-end; margin: -8px 0 8px; }
 .item-auth__footer { margin-top: 16px; font-size: 13px; color: var(--el-text-color-secondary); text-align: center; }
@@ -176,3 +240,8 @@ a:has(> .el-button) { text-decoration: none; color: inherit; }
 /* the kit's settings layout lets a table's header scroll on its own (overflow-x: auto): Element Plus already moves it with the
    body, and a second scroll region that holds nothing to focus is out of the keyboard's reach (axe: scrollable-region-focusable) */
 .settings-layout .el-table__header-wrapper { overflow-x: hidden; }
+
+/* a link button keeps its colour under the pointer (Element Plus pales it to light-5, under 4.5:1: axe color-contrast) and shows
+   the hover with an underline */
+.el-button.is-link { --el-button-hover-link-text-color: var(--el-button-text-color); }
+.el-button.is-link:not(.is-disabled):hover > span { text-decoration: underline; }

@@ -18,8 +18,8 @@
     "vue-router": "4.6.5"
   },
   "files": {
-    "agrhub-ui.js": "5e6e1176296c6bd4b29082883b799b4ee7548a68d43049e1dc706c4ba53c7720",
-    "agrhub-ui.css": "903aa67f6569f9e8899c37a3a2539c8df80635bcebd78dbaedc1c86d93606204",
+    "agrhub-ui.js": "ebe435e834f644a5f8183799ce50c5a69991da6ed5a54dfbc7dadb40f62b982e",
+    "agrhub-ui.css": "4466469b70a4625724df8b1e5fa73afb6a9a5b877f764e7b3c87aea141b72f8e",
     "LICENSES.md": "bcf469dff7cd881fb986d517197b4f4766bbf8e3cf4cb639a0fc1371f60bb15b"
   }
 }

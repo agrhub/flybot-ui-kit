@@ -6,7 +6,7 @@
     </div>
     <component :is="signInComponent" v-else-if="ctx.needSignIn" @signed-in="ctx.refresh()" />
     <ItemShell v-else>
-      <template #topbar-actions><component :is="topbarActions" v-if="topbarActions" /></template>
+      <template #topbar-actions><SignInState v-if="ctx.signIn === 'optional'" /><component :is="topbarActions" v-if="topbarActions" /></template>
       <router-view />
     </ItemShell>
   </el-config-provider>
@@ -24,6 +24,7 @@ import es from 'element-plus/es/locale/lang/es.mjs'
 import zhCn from 'element-plus/es/locale/lang/zh-cn.mjs'
 import ItemShell from './ItemShell.vue'
 import SignInPage from './SignInPage.vue'
+import SignInState from './SignInState.vue'
 import { useItem } from './context.js'
 
 const props = defineProps({

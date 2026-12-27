@@ -29,7 +29,7 @@ export function restBase(id) {
   return m ? m[1] : '/apps/' + id + '/'
 }
 
-export function createApi(id, { tokenKey = TOKEN_KEY, onUnauthorized = null, base = null } = {}) {
+export function createApi(id, { tokenKey = TOKEN_KEY, onUnauthorized = null, onForbidden = null, base = null } = {}) {
   const root = base || restBase(id)
   return async function api(path, { method = 'GET', body, query, token, raw = false, signal, headers = {} } = {}) {
     let url = path.charAt(0) === '/' ? path : root + path
@@ -61,6 +61,7 @@ export function createApi(id, { tokenKey = TOKEN_KEY, onUnauthorized = null, bas
     const data = type.includes('json') ? await res.json().catch(() => null) : res.status === 204 ? null : await res.text().catch(() => null)
     if (!res.ok) {
       if (res.status === 401 && onUnauthorized) onUnauthorized()
+      if (res.status === 403 && onForbidden) onForbidden()
       const msg = (data && typeof data === 'object' && (data.message || data.error)) || res.statusText || 'HTTP ' + res.status
       throw new ApiError(String(msg), { status: res.status, code: (data && data.code) || '', body: data })
     }
