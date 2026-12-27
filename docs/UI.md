@@ -66,7 +66,10 @@ createItemApp({
 `createItemApp` installs Element Plus (locale of the language), vue-i18n (the kit's own strings), a **hash router** (deep links:
 `#/incidents?state=OPEN`), the theme of the StreamOS console, the brand primary, the **About** page (`#/about`), the sign-in
 page and the shell. It calls `GET <id>/status`: 401/403 shows the sign-in page; another error shows the "App Host does not
-answer" banner over the shell. Options: `statusPath` (another call, or `null`), `signIn: 'none'`, `signInPage` (a component),
+answer" banner over the shell. Options: `statusPath` (another call, or `null`), `signIn: 'none'`, `signIn: 'optional'` with
+`signedIn: (status) => status.admin` (a service whose `status` answers without a token: reading is open, the top bar offers the sign-in or says
+signed in, a call refused with 401/403 opens the sign-in page, which can be left, and a token is kept only if `signedIn` says so with it;
+with the default `signIn: 'token'`, `signedIn` false shows the sign-in page), `signInPage` (a component),
 `topbarActions` (a component in the top bar), `about: { description, features, extra }` or `about: false`, `tokenKey`, `apiBase`.
 
 A page is a plain component object with a `template` string (the bundle has Vue's template compiler):

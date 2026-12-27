@@ -43,10 +43,10 @@ Node 22 and git are needed to build; items need nothing (they get `dist/` as fil
   `LICENSES.md` from the lock and fails on a licence outside MIT/ISC/Apache-2.0/BSD; `dist/BUILD.json` records the sources.
 - **No fonts.** The design's Outfit/Inter are SIL OFL, not in the allowed licences: the kit's font stack falls back to the
   system UI font (`system-ui`, Segoe UI, Roboto…).
-- **What the item layer adds** (`src/item`, Apache-2.0, ours): `createItemApp` / `createPublicApp` (router, i18n, Element Plus
+- **What the item layer adds** (`src/item`, MIT, ours): `createItemApp` / `createPublicApp` (router, i18n, Element Plus
   locale, theme of the StreamOS console `sos.theme`, brand primary through the kit's `utils/palette.js` (and brightened for dark
   mode to 4.5:1, `brightenForDark`, since the palette keeps the raw brand there), the sign-in flow on a
-  401, About), `ItemShell` (the kit's `AppShell` with the menu from the routes), `SignInPage` / `SignUpPage` /
+  401, and the optional sign-in of a service whose status call is open: `signIn: 'optional'` + `signedIn(status)`, About), `ItemShell` (the kit's `AppShell` with the menu from the routes), `SignInPage` / `SignUpPage` /
   `ForgotPasswordPage` (CamOS's login card), `AboutPage`, `ItemSettingsLayout` + `SettingsSection` (CamOS's settings layout
   with the kit's `SettingsToc`), `StatusTag`, `StateBlock`, `ChartCard` + `BarChart` / `LineChart` / `DonutChart`
   (`chart-1..8`), `ListToolbar`, `useList` / `useResource` / `confirmDelete`, form rules, `LanguageSwitch`. It also gives

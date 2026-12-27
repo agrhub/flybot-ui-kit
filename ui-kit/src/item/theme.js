@@ -42,6 +42,19 @@ export function brightenForDark(brand) {
   return '#ffffff'
 }
 
+/** The fills of a primary button under the pointer and pressed. Element Plus takes the light-3 tint for hover (paler: white words
+ * drop under 4.5:1) and dark-2 for pressed (darker: in dark mode the near-black words drop under 4.5:1). Here both move AWAY
+ * from the words: darker when they are white, lighter when they are near-black, so the ratio only grows. */
+export function primaryStates(fill, on) {
+  const away = on === '#ffffff' ? '#000000' : '#ffffff'
+  const step = (w) => {
+    let c = mix(fill, away, w)
+    for (let x = w; contrastRatio(c, on) < 4.5 && x < 1; x += 0.02) c = mix(fill, away, x)
+    return c
+  }
+  return { '--agrhub-primary-hover': step(0.12), '--agrhub-primary-active': step(0.24) }
+}
+
 /** The item's brand colour as the primary of both themes (a <style> after the kit's tokens): utils/palette.js deepens it for
  * light mode; a dark brand is brightened for dark mode (an operator's red or navy stays readable there too). */
 export function applyBrand(brand) {
@@ -49,7 +62,10 @@ export function applyBrand(brand) {
   const { light, dark } = primaryPalette(brand, { dark: brightenForDark(brand) })
   // the words on a primary fill: white, or else a neutral near-black (the dark page), never a deeper shade of the brand: a red
   // button with dark-red words reads as red on red, however good its ratio (the brightened primary has 4.5:1 on that page colour)
-  for (const v of [light, dark]) if (v['--agrhub-on-primary'] !== '#ffffff') v['--agrhub-on-primary'] = ON_PRIMARY_DARK
+  for (const v of [light, dark]) {
+    if (v['--agrhub-on-primary'] !== '#ffffff') v['--agrhub-on-primary'] = ON_PRIMARY_DARK
+    Object.assign(v, primaryStates(v['--el-color-primary'], v['--agrhub-on-primary']))
+  }
   const block = (sel, vars) => sel + '{' + Object.entries(vars).map(([k, v]) => k + ':' + v).join(';') + '}'
   let el = document.getElementById('agrhub-primary')
   if (!el) {

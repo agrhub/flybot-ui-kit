@@ -13,12 +13,14 @@
 // Installs Element Plus, vue-i18n (the kit's strings), a hash router (deep links: #/incidents), the theme of the
 // StreamOS console, the item's brand primary; adds the About page (#/about); checks the item's `status` call: a 401 shows
 // the sign-in page (the console's session, or a token). Every component gets t(key, params) and useItem().
+// A service whose status call is open (reading needs no token, a change does): signIn: 'optional' and signedIn: (s) => s.admin;
+// the top bar then offers the sign-in (or says signed in), a refused call opens it, and a token is kept only if signedIn(status).
 import { createApp, h } from 'vue'
 import { createRouter, createWebHashHistory } from 'vue-router'
 import ElementPlus from 'element-plus'
 import { configureAgrhubUi } from '@kit/config.js'
 import { ITEM_KEY, createItemContext } from './context.js'
-import { createApi, consoleToken, setConsoleToken } from './api.js'
+import { createApi, consoleToken, setConsoleToken, ApiError } from './api.js'
 import { createItemI18n } from './i18n.js'
 import { initItemTheme, applyBrand } from './theme.js'
 import ItemRoot from './ItemRoot.vue'
@@ -60,29 +62,43 @@ export function createItemApp(options) {
   const { app, ctx } = baseApp(options, ItemRoot, { signIn: options.signInPage || null, topbarActions: options.topbarActions || null })
 
   const tokenKey = options.tokenKey
-  ctx.api = createApi(options.id, { tokenKey, base: options.apiBase, onUnauthorized: () => { if (ctx.signIn !== 'none') ctx.needSignIn = true } })
+  // optional sign-in: a call refused (401, or 403 while not signed in) opens the sign-in page, which can be left again
+  const refused = (forbidden) => {
+    if (ctx.signIn === 'none' || (forbidden && (ctx.signIn !== 'optional' || ctx.signedIn))) return
+    ctx.needSignIn = true
+  }
+  ctx.api = createApi(options.id, { tokenKey, base: options.apiBase, onUnauthorized: () => refused(false), onForbidden: () => refused(true) })
   const statusPath = options.statusPath === undefined ? 'status' : options.statusPath
+  // a status call that answers without a token (a service whose reading is open) says who is signed in: signedIn(status),
+  // e.g. (s) => s.admin. Without it, an answer means signed in (the App Host refuses a status call without a session).
+  const signedIn = typeof options.signedIn === 'function' ? options.signedIn : () => true
   ctx.refresh = async () => {
     if (!statusPath) { ctx.loading = false; return }
     ctx.loading = true
     try {
       ctx.status = await ctx.api(statusPath)
-      ctx.needSignIn = false
+      ctx.signedIn = !!signedIn(ctx.status || {})
+      // signed out by the status call itself: the page asks for the sign-in, unless reading is open (optional)
+      ctx.needSignIn = !ctx.signedIn && ctx.signIn === 'token'
       ctx.error = ''
     } catch (e) {
-      if (e.status === 401 || e.status === 403) ctx.needSignIn = ctx.signIn !== 'none'
+      if (e.status === 401 || e.status === 403) { ctx.signedIn = false; ctx.needSignIn = ctx.signIn !== 'none' }
       else ctx.error = e.message
     } finally {
       ctx.loading = false
     }
   }
   ctx.signInWithToken = async (token) => {
-    await ctx.api(statusPath || 'status', { token })
+    const s = await ctx.api(statusPath || 'status', { token })
+    // an open status call answers any token: the token is good only if the answer says it is signed in
+    if (!signedIn(s || {})) throw new ApiError(ctx.t('item.signIn.notEnough'), { status: 403 })
     setConsoleToken(token)
     await ctx.refresh()
   }
   ctx.signOut = () => {
     setConsoleToken(null)
+    ctx.signedIn = false
+    if (ctx.signIn === 'optional') { ctx.refresh(); return }
     ctx.status = null
     ctx.needSignIn = true
   }

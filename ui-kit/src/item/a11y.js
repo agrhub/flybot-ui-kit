@@ -18,3 +18,13 @@ export function startA11yPatches() {
   new MutationObserver(fix).observe(document.body, { childList: true, subtree: true })
   fix()
 }
+
+/** The accessible name of a menu item: its label, and what it shows when that says more (a badge's number, a short label):
+ * the visible words must be part of the name (axe: label-content-name-mismatch), the label keeps the name whole when the
+ * menu is folded to icons. menuName('Clips', '3 Clips') = '3 Clips'; menuName('Clips', '3') = 'Clips 3'. */
+export function menuName(label, shown) {
+  const low = (v) => String(v).toLowerCase()
+  if (!shown || low(label).includes(low(shown))) return label
+  if (low(shown).includes(low(label))) return shown
+  return label + ' ' + shown
+}

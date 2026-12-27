@@ -36,13 +36,13 @@ if [ -z "$SRC" ]; then
   fi
   git -C "$CORE" fetch --quiet --depth 200 origin "$REF"
   git -C "$CORE" checkout --quiet --force -B kit-build FETCH_HEAD
+  COMMIT="$(git -C "$CORE" rev-parse HEAD)"   # REF's commit: fetching a PICK below moves FETCH_HEAD
   for c in $PICKS; do
     if git -C "$CORE" merge-base --is-ancestor "$c" HEAD 2>/dev/null; then continue; fi
     git -C "$CORE" cat-file -e "$c^{commit}" 2>/dev/null || git -C "$CORE" fetch --quiet --depth 200 origin "$c"
     git -C "$CORE" -c user.name=ui-kit -c user.email=ui-kit@localhost cherry-pick --allow-empty --keep-redundant-commits "$c" >/dev/null
   done
   SRC="$KIT_DIR/$CORE/ui"
-  COMMIT="$(git -C "$CORE" rev-parse FETCH_HEAD)"
 fi
 [ -f "$SRC/index.js" ] && [ -f "$SRC/tokens.css" ] || { echo "no kit in $SRC" >&2; exit 2; }
 

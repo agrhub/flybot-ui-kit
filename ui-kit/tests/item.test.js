@@ -4,7 +4,10 @@ import { createItemI18n, format } from '../src/item/i18n.js'
 import { createApi, ApiError } from '../src/item/api.js'
 import { niceScale, chartColor } from '../src/item/charts.js'
 import { initItemTheme, applyBrand, brightenForDark, initialsLogo } from '../src/item/theme.js'
+import { menuName } from '../src/item/a11y.js'
 import { contrastRatio } from '../.cache/kit/utils/palette.js'
+import { createItemApp } from '../src/item/createItemApp.js'
+import { useList } from '../src/item/composables.js'
 
 beforeEach(() => { localStorage.clear(); document.documentElement.className = '' })
 
@@ -76,8 +79,25 @@ describe('primary text', () => {
         const fill = block.match(/--el-color-primary:([^;]+)/)[1]
         expect(['#ffffff', '#121414']).toContain(on)
         expect(contrastRatio(on, fill)).toBeGreaterThanOrEqual(4.5)
+        // under the pointer and pressed the fill moves away from the words: never under 4.5:1, never closer than at rest
+        for (const k of ['--agrhub-primary-hover', '--agrhub-primary-active']) {
+          const state = block.match(new RegExp(k + ':([^;]+)'))[1]
+          expect(contrastRatio(on, state)).toBeGreaterThanOrEqual(Math.max(4.5, contrastRatio(on, fill) - 0.01))
+        }
       }
     }
+  })
+})
+
+describe('menu names', () => {
+  it('hold what the item shows (a badge, a short label) and the label', () => {
+    expect(menuName('Clips', 'Clips')).toBe('Clips')
+    expect(menuName('Clips', 'Clips 3')).toBe('Clips 3')        // the sidebar: label, then the badge
+    expect(menuName('Clips', '3 Clips')).toBe('3 Clips')        // the phone tab bar: the badge, then the label
+    expect(menuName('Clips', '99+')).toBe('Clips 99+')          // the folded sidebar: only the badge shows
+    expect(menuName('Clips', '')).toBe('Clips')                 // the folded sidebar without a badge
+    expect(menuName('Usage & events', 'Usage')).toBe('Usage & events')
+    expect(menuName('Clip library', '2 Clips')).toBe('Clip library 2 Clips')
   })
 })
 
@@ -110,5 +130,62 @@ describe('charts', () => {
     expect(niceScale(10).ticks).toEqual([0, 2.5, 5, 7.5, 10])
     expect(chartColor(0)).toBe('var(--agrhub-chart-1)')
     expect(chartColor(9)).toBe('var(--agrhub-chart-2)')
+  })
+})
+describe('sign-in of a service whose status call is open', () => {
+  // the status call answers anyone; it says admin only with the good token; a change without it is refused with 403
+  const service = () => vi.fn(async (url, init) => {
+    const good = (init.headers.Authorization || '') === 'Bearer good'
+    if (url.endsWith('/status')) return new Response(JSON.stringify({ app: 'x', admin: good }), { headers: { 'Content-Type': 'application/json' } })
+    return new Response(JSON.stringify({ error: 'forbidden' }), { status: good ? 200 : 403, headers: { 'Content-Type': 'application/json' } })
+  })
+  const make = (signIn) => createItemApp({ id: 'x', name: 'X', messages: { en: {}, vi: {} }, signIn, signedIn: (s) => s.admin, routes: [{ path: '/', name: 'home', component: { render: () => null } }] }).item
+  beforeEach(() => { localStorage.setItem('sos.lang', 'en') })
+
+  it("optional: reading is open, a refused change opens the sign-in, a token without rights is refused, the good one signs in", async () => {
+    globalThis.fetch = service()
+    const item = make('optional')
+    await item.refresh()
+    expect(item.status.app).toBe('x')
+    expect([item.signedIn, item.needSignIn]).toEqual([false, false])
+    await expect(item.api('things', { method: 'PUT', body: {} })).rejects.toMatchObject({ status: 403 })
+    expect(item.needSignIn).toBe(true)
+    await expect(item.signInWithToken('other')).rejects.toMatchObject({ status: 403, message: 'This token is not allowed to make changes here' })
+    expect(localStorage.getItem('streamos.token')).toBe(null)
+    await item.signInWithToken('good')
+    expect([item.signedIn, item.needSignIn]).toEqual([true, false])
+    expect(localStorage.getItem('streamos.token')).toBe('good')
+    item.signOut()
+    await new Promise((r) => setTimeout(r, 0))
+    expect([item.signedIn, item.needSignIn, localStorage.getItem('streamos.token')]).toEqual([false, false, null])
+  })
+
+  it('token (default): an open status call that does not say signed in shows the sign-in page', async () => {
+    globalThis.fetch = service()
+    const item = make(undefined)
+    await item.refresh()
+    expect([item.signedIn, item.needSignIn]).toEqual([false, true])
+    localStorage.setItem('streamos.token', 'good')
+    await item.refresh()
+    expect([item.signedIn, item.needSignIn]).toEqual([true, false])
+  })
+})
+
+describe('useList', () => {
+  const rows = [{ name: 'a', state: 'on' }, { name: 'b', state: 'off' }, { name: 'c', state: 'on' }]
+  it('applies a filter, and treats \'\', null and undefined (a cleared el-select) as no filter', () => {
+    const list = useList(() => rows, { fields: ['name'], filters: { state: (r, v) => r.state === v } })
+    expect(list.total).toBe(3)
+    list.filters.state = 'on'
+    expect(list.pageRows.map((r) => r.name)).toEqual(['a', 'c'])
+    for (const v of ['', null, undefined]) {
+      list.filters.state = v
+      expect(list.total).toBe(3)
+    }
+  })
+  it('keeps a filter on for a value such as 0 or false', () => {
+    const list = useList(() => [{ n: 0 }, { n: 1 }], { filters: { n: (r, v) => r.n === v } })
+    list.filters.n = 0
+    expect(list.total).toBe(1)
   })
 })

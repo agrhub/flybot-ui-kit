@@ -12,8 +12,11 @@ export function createItemContext(options) {
     name: options.name || options.id,
     tagline: options.tagline || '',
     logo: options.logo || '',
-    // 'token': the console's session or an API token; 'none': the page needs no sign-in
+    // 'token': the console's session or an API token; 'optional': reading is open, a change needs a token (the shell offers the
+    // sign-in, a refused call opens it); 'none': the page needs no sign-in
     signIn: options.signIn || 'token',
+    // signed in: the status call says so (options.signedIn(status)), or it answered with the console's session or a token
+    signedIn: false,
     status: null,
     loading: true,
     needSignIn: false,
