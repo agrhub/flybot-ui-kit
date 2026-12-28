@@ -8,6 +8,7 @@ import { menuName } from '../src/item/a11y.js'
 import { contrastRatio } from '../.cache/kit/utils/palette.js'
 import { createItemApp } from '../src/item/createItemApp.js'
 import { useList } from '../src/item/composables.js'
+import { licenceState } from '../src/item/licence.js'
 
 beforeEach(() => { localStorage.clear(); document.documentElement.className = '' })
 
@@ -187,5 +188,16 @@ describe('useList', () => {
     const list = useList(() => [{ n: 0 }, { n: 1 }], { filters: { n: (r, v) => r.n === v } })
     list.filters.n = 0
     expect(list.total).toBe(1)
+  })
+})
+
+describe('licence on About', () => {
+  it('reads license.state, a plain license string and licence, else nothing', () => {
+    expect(licenceState({ license: { state: 'valid' } })).toBe('valid')
+    expect(licenceState({ license: 'not-required' })).toBe('not-required')
+    expect(licenceState({ licence: 'grace' })).toBe('grace')
+    expect(licenceState({ license: {}, licence: 'valid' })).toBe('valid')
+    expect(licenceState({ license: '' })).toBe('')
+    expect(licenceState(null)).toBe('')
   })
 })

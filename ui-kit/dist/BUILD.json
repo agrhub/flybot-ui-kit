@@ -18,7 +18,7 @@
     "vue-router": "4.6.5"
   },
   "files": {
-    "agrhub-ui.js": "ebe435e834f644a5f8183799ce50c5a69991da6ed5a54dfbc7dadb40f62b982e",
+    "agrhub-ui.js": "dbd4c0b7894ca0dea6dabc6776b052d32c6f61a03d973d03aa6274c43cdd18cf",
     "agrhub-ui.css": "4466469b70a4625724df8b1e5fa73afb6a9a5b877f764e7b3c87aea141b72f8e",
     "LICENSES.md": "bcf469dff7cd881fb986d517197b4f4766bbf8e3cf4cb639a0fc1371f60bb15b"
   }

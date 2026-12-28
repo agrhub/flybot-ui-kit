@@ -40,6 +40,7 @@ import { CircleCheck } from '@element-plus/icons-vue'
 import PageHeader from '@kit/components/PageHeader.vue'
 import StatusTag from './StatusTag.vue'
 import { useItem } from './context.js'
+import { licenceState } from './licence.js'
 
 // The "About" page of an item: what it does, version, licence, edition, uptime (instead of tiles on the main screen).
 // Its text: the item's messages "about.description" and "about.features" (a list joined with |), or the props.
@@ -52,7 +53,7 @@ const ctx = useItem()
 const status = computed(() => ctx.status || {})
 const description = computed(() => props.description || (ctx.has('about.description') ? ctx.t('about.description') : ''))
 const features = computed(() => props.features || (ctx.has('about.features') ? ctx.t('about.features').split('|').map((s) => s.trim()).filter(Boolean) : []))
-const licence = computed(() => (status.value.license && status.value.license.state) || status.value.licence || '')
+const licence = computed(() => licenceState(status.value))
 const licenceType = computed(() => ({ valid: 'success', 'not-required': 'info', grace: 'warning' })[licence.value] || 'danger')
 const uptime = computed(() => {
   const s = status.value.uptimeSec
