@@ -49,7 +49,8 @@ Node 22 and git are needed to build; items need nothing (they get `dist/` as fil
   401, and the optional sign-in of a service whose status call is open: `signIn: 'optional'` + `signedIn(status)`, About), `ItemShell` (the kit's `AppShell` with the menu from the routes), `SignInPage` / `SignUpPage` /
   `ForgotPasswordPage` (CamOS's login card), `AboutPage`, `ItemSettingsLayout` + `SettingsSection` (CamOS's settings layout
   with the kit's `SettingsToc`), `StatusTag`, `StateBlock`, `ChartCard` + `BarChart` / `LineChart` / `DonutChart`
-  (`chart-1..8`), `ListToolbar`, `useList` / `useResource` / `confirmDelete`, form rules, `LanguageSwitch`. It also gives
+  (`chart-1..8`), `ListToolbar`, `useList` / `useResource` / `confirmDelete`, form rules, `LanguageSwitch`, and `novalidate` on every `el-form` (the page's rules and the REST validate; the browser's
+  min/max/step check never blocks a submit silently; `data-native-validation` or `nativeValidation: true` keeps it). It also gives
   accessible names to the kit's folded menu and makes Element Plus's scrolling drawer/dialog bodies focusable (axe-core
   findings fixed here without editing the master; to report upstream: `AppSidebar` collapsed items need `aria-label`,
   `AppShell` main needs `tabindex`).
@@ -59,7 +60,7 @@ Node 22 and git are needed to build; items need nothing (they get `dist/` as fil
 ## Tests
 
 `npx vitest run` (run by `build.sh`): i18n (flat and nested keys, fallback, `sos.lang`, the kit's own strings), the theme sync with
-`sos.theme`, the brand palette, the REST client (token, query, errors, 401), chart scales. The components are proven in the
+`sos.theme`, the brand palette, the REST client (token, query, errors, 401), chart scales, `novalidate` on every `el-form`. The components are proven in the
 browser by the pilots' and the templates' Playwright tests on a real App Host (`docs/UI.md`).
 
 CI (`.github/workflows/items.yml`, job `ui-kit`) runs `build.sh --check` and `tools/sync-ui --all --check`; reading the

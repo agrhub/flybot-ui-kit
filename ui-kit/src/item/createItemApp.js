@@ -15,6 +15,8 @@
 // the sign-in page (the console's session, or a token). Every component gets t(key, params) and useItem().
 // A service whose status call is open (reading needs no token, a change does): signIn: 'optional' and signedIn: (s) => s.admin;
 // the top bar then offers the sign-in (or says signed in), a refused call opens it, and a token is kept only if signedIn(status).
+// Every el-form is novalidate (the page's rules and the REST validate a value, not the browser's min/max/step check):
+// nativeValidation: true keeps the browser's check for the whole page.
 import { createApp, h } from 'vue'
 import { createRouter, createWebHashHistory } from 'vue-router'
 import ElementPlus from 'element-plus'
@@ -26,6 +28,16 @@ import { initItemTheme, applyBrand } from './theme.js'
 import ItemRoot from './ItemRoot.vue'
 import AboutPage from './AboutPage.vue'
 import { startA11yPatches } from './a11y.js'
+
+/** Sets novalidate on the <form> of every ElForm when it is mounted (unless that el-form has data-native-validation). */
+export const formNoValidate = {
+  mounted() {
+    if (this.$options.name !== 'ElForm') return
+    const el = this.$el
+    if (!el || el.tagName !== 'FORM' || el.hasAttribute('data-native-validation')) return
+    el.noValidate = true
+  }
+}
 
 function baseApp(options, root, rootProps) {
   configureAgrhubUi({ appId: 'streamos', ...(options.kit || {}) })
@@ -48,6 +60,10 @@ function baseApp(options, root, rootProps) {
   app.config.globalProperties.t = i18n.t
   app.config.globalProperties.item = ctx
   app.mixin({ mounted() { if (this.$root === this) startA11yPatches() } })
+  // every el-form is novalidate: the browser's own check of a number field (min / max / step, so 0.5 with no step, or 24 over
+  // max 23) would block a native submit without a word, before the page's rules run; the page's rules and the REST validate.
+  // A page that wants the browser's check: createItemApp({ nativeValidation: true }), or data-native-validation on that el-form.
+  if (options.nativeValidation !== true) app.mixin(formNoValidate)
   return { app, ctx, i18n }
 }
 

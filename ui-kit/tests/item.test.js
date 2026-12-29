@@ -6,7 +6,7 @@ import { niceScale, chartColor } from '../src/item/charts.js'
 import { initItemTheme, applyBrand, brightenForDark, initialsLogo } from '../src/item/theme.js'
 import { menuName } from '../src/item/a11y.js'
 import { contrastRatio } from '../.cache/kit/utils/palette.js'
-import { createItemApp } from '../src/item/createItemApp.js'
+import { createItemApp, createPublicApp } from '../src/item/createItemApp.js'
 import { useList } from '../src/item/composables.js'
 
 beforeEach(() => { localStorage.clear(); document.documentElement.className = '' })
@@ -187,5 +187,49 @@ describe('useList', () => {
     const list = useList(() => [{ n: 0 }, { n: 1 }], { filters: { n: (r, v) => r.n === v } })
     list.filters.n = 0
     expect(list.total).toBe(1)
+  })
+})
+
+describe('forms are novalidate', () => {
+  // a number field with no step holding 0.5 (or 24 over max 23) fails the browser's own check, which blocks a native submit
+  // silently; the kit sets novalidate on every el-form so the page's rules and the REST decide
+  const Page = (attrs = '') => ({
+    data: () => ({ f: { weight: 0.5, hour: 24 }, sent: 0 }),
+    template: `<div>
+      <el-form ${attrs} data-testid="f" @submit.prevent="sent++"><el-input v-model.number="f.weight" type="number" /><el-input v-model.number="f.hour" type="number" min="0" max="23" />
+        <button type="submit">go</button></el-form>
+      <el-dialog :model-value="true" append-to-body><el-form data-testid="in-dialog"><el-input type="number" /></el-form></el-dialog>
+      <form data-testid="plain"><input type="number" /></form></div>`
+  })
+  const mounted = async (attrs, opts = {}) => {
+    document.body.innerHTML = '<div id="app"></div>'
+    localStorage.setItem('sos.lang', 'en')
+    const app = createPublicApp({ id: 'x', name: 'X', messages: { en: {}, vi: {} }, component: Page(attrs), ...opts })
+    app.mount('#app')
+    await app.router.isReady()
+    for (let i = 0; i < 5; i++) await new Promise((r) => setTimeout(r, 0))
+    return (id) => document.querySelector(`[data-testid="${id}"]`)
+  }
+
+  it('every el-form, a dialog\'s too, gets novalidate; a submit with 0.5 and 24 goes through to the page', async () => {
+    const $ = await mounted('')
+    expect($('f').tagName).toBe('FORM')
+    expect($('f').noValidate).toBe(true)
+    expect($('f').hasAttribute('novalidate')).toBe(true)
+    expect($('in-dialog').noValidate).toBe(true)
+    expect($('plain').noValidate).toBe(false) // a plain <form> is the page's own
+    const sent = vi.fn()
+    $('f').addEventListener('submit', sent)
+    $('f').querySelector('button').click()
+    expect(sent).toHaveBeenCalledTimes(1)
+  })
+
+  it('data-native-validation on an el-form, or nativeValidation: true for the page, keeps the browser\'s check', async () => {
+    let $ = await mounted('data-native-validation')
+    expect($('f').noValidate).toBe(false)
+    expect($('in-dialog').noValidate).toBe(true)
+    $ = await mounted('', { nativeValidation: true })
+    expect($('f').noValidate).toBe(false)
+    expect($('in-dialog').noValidate).toBe(false)
   })
 })
