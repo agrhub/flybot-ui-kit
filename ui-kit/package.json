@@ -1,6 +1,6 @@
 {
   "name": "@streamos-marketplace/agrhub-ui-kit",
-  "version": "1.2.0",
+  "version": "1.2.1",
   "private": true,
   "description": "Build tooling of the marketplace's prebuilt AgrHub UI kit (ui-kit/dist). Items never install this: they get dist/ through tools/sync-ui.",
   "type": "module",

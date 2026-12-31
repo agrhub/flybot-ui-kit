@@ -8,6 +8,7 @@ import { menuName } from '../src/item/a11y.js'
 import { contrastRatio } from '../.cache/kit/utils/palette.js'
 import { createItemApp, createPublicApp } from '../src/item/createItemApp.js'
 import { useList } from '../src/item/composables.js'
+import { licenceState } from '../src/item/licence.js'
 
 beforeEach(() => { localStorage.clear(); document.documentElement.className = '' })
 
@@ -231,5 +232,16 @@ describe('forms are novalidate', () => {
     $ = await mounted('', { nativeValidation: true })
     expect($('f').noValidate).toBe(false)
     expect($('in-dialog').noValidate).toBe(false)
+  })
+})
+
+describe('licence on About', () => {
+  it('reads license.state, a plain license string and licence, else nothing', () => {
+    expect(licenceState({ license: { state: 'valid' } })).toBe('valid')
+    expect(licenceState({ license: 'not-required' })).toBe('not-required')
+    expect(licenceState({ licence: 'grace' })).toBe('grace')
+    expect(licenceState({ license: {}, licence: 'valid' })).toBe('valid')
+    expect(licenceState({ license: '' })).toBe('')
+    expect(licenceState(null)).toBe('')
   })
 })
