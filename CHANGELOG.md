@@ -3,6 +3,11 @@
 Release tags `vX.Y.Z` of this repository. From 1.2.0 the bundle's own version (`ui-kit/package.json`, `ui-kit/dist/BUILD.json`)
 is the release's version.
 
+## 1.2.1
+- About shows the licence when an item's status gives it as a plain string (`"license": "valid"`), not only as
+  `license.state` or `licence`: `licenceState(status)` in `src/item/licence.js` reads the three shapes in that order. The tag
+  colours are unchanged. Kit test: `licence on About`. (From #3, redone on 1.2.0.)
+
 ## 1.2.0
 - Every `el-form` of a page made with `createItemApp` / `createPublicApp` is `novalidate`: the browser's own check of a number
   field (min / max / step: 0.5 in a field with no step, 24 over `max="23"`) no longer blocks a native submit without a word,
